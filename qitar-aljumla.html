@@ -126,6 +126,9 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .car.loco .cab::after{content:"";position:absolute;top:6px;left:14px;width:34px;height:18px;border-radius:5px;background:#CFEAF7}
 .car .rl{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#fff;color:var(--c);font-family:var(--ui);font-size:19px;font-weight:800;border-radius:9px;padding:0 9px;border:2px solid var(--c);white-space:nowrap;z-index:3}
 .car.loco .rl{left:56%}
+.s1 .car .rl{font-size:32px;top:-58px;padding:2px 18px;border-width:3px;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.s1 .h1x{top:320px;left:50%;right:auto;transform:translateX(-50%);font-size:46px;background:rgba(255,255,255,.95);border:5px solid var(--navy);border-radius:26px;padding:6px 36px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.s1 .h1x.pop{animation:pop .45s}
 .car .hb{position:absolute;top:-8px;left:-8px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--c);border:3px solid var(--c);font-size:28px;display:flex;align-items:center;justify-content:center;font-family:var(--word);z-index:3;animation:pop .4s}
 .r-v{--c:var(--verb)}.r-s{--c:var(--subj)}.r-o{--c:var(--obj)}.r-n{--c:var(--noun)}.r-k{--c:var(--khabar)}.r-x{--c:var(--neu)}.r-e{--c:#E9E3D6;color:#9A927F;border:3px dashed #B9AE96}
 .car.hl{outline:5px solid var(--gold);outline-offset:3px}
@@ -878,7 +881,7 @@ async function depart(el,back=true){el.classList.add('toot');SFX.horn();SFX.chug
   document.getElementById('horn').onclick=()=>{if(s1.classList.contains('in'))return;SFX.horn();SFX.chug();tr.classList.add('toot');s1.classList.add('in');setTimeout(()=>tr.classList.remove('toot'),2600)};
   tr.addEventListener('click',e=>{const car=e.target.closest('.car');if(!car||!s1.classList.contains('in'))return;const i=+car.dataset.i;if(seen.has(i))return;seen.add(i);
     const n=document.createElement('div');n.innerHTML=carHTML(C[i],i,{marks:true});const nc=n.firstChild;nc.style.animation='pop .45s';car.replaceWith(nc);SFX.clank();
-    document.getElementById('h1x').textContent=C[i].t;
+    {const h=document.getElementById('h1x');h.textContent=C[i].t;const col=getComputedStyle(nc).getPropertyValue('--c').trim();if(col){h.style.borderColor=col;h.style.color=col}h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')}
     if(seen.size===3){setTimeout(()=>{SFX.magic();s1.classList.add('open');setTimeout(()=>{unlocked=true;go(0);qsay('s1_dr')},1000)},1100)}});})();
 
 /* ٢ */
