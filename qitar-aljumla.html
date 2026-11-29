@@ -375,7 +375,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 #rail .slp{position:absolute;left:0;right:0;top:3px;height:13px;background:repeating-linear-gradient(90deg,#5A3E2B 0 18px,transparent 18px 44px)}
 #rail .stl{position:absolute;left:0;right:0;top:-1px;height:8px;border-radius:3px;background:linear-gradient(#EEF1F5,#8A909C 60%,#5B606B);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 #rail .deco{position:absolute;bottom:calc(100% - 8px);left:0;width:440px;height:96px;display:none;animation:deco 30s linear infinite}
-#rail.free .deco{display:block}
+#rail.free .deco{display:none}
 #rail .deco svg{width:100%;height:100%}
 @keyframes deco{from{transform:translateX(-520px)}to{transform:translateX(1720px)}}
 #rail .puff{animation:puff 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -408,6 +408,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .num{background:linear-gradient(#22406A,#1A2E4E)}
 
 /* ===== القطارُ تحتَ المعالم: على العشبِ والرّمل ===== */
+.s3 .stack>.msg,.s4 .stack>.msg,.s5 .stack>.msg,.sq .stack>.msg,.s6 .stack>.msg,.s8 .stack>.msg{position:absolute;left:0;right:0;top:46px;z-index:6}
 .s3 .stack>.trainWrap,.s4 .stack>.trainWrap,.s5 .stack>.trainWrap,.sq .stack>.trainWrap,.s6 .stack>.trainWrap,.s8 .stack>.trainWrap{margin-top:178px!important}
 .s7 .stack>div:nth-child(2){margin-top:112px}
 .s10 .broken{margin-top:168px}
