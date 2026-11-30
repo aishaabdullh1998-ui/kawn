@@ -673,14 +673,7 @@ footer small{display:block;margin-top:14px;font-family:var(--body);font-size:15p
 </footer>
 
 <div id="zoom"></div>
-<div class="buddy" id="buddy">
-  <button id="buddyBtn" aria-label="نُجَيْمة المرشدة"><svg viewBox="0 0 120 120"><path d="M60 8 L74 42 L110 44 L82 67 L92 103 L60 83 L28 103 L38 67 L10 44 L46 42 Z" fill="#E9B949" stroke="#E9B949" stroke-width="14" stroke-linejoin="round"/>
-    <path d="M60 8 L74 42 L110 44 L82 67 L92 103 L60 83 L28 103 L38 67 L10 44 L46 42 Z" fill="#F4CD66" stroke="#D39E2A" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="49" cy="58" r="7" fill="#26324A"/><circle cx="71" cy="58" r="7" fill="#26324A"/><circle cx="51" cy="56" r="2.4" fill="#fff"/><circle cx="73" cy="56" r="2.4" fill="#fff"/>
-    <circle cx="40" cy="70" r="5" fill="#F7A1B5" opacity=".8"/><circle cx="80" cy="70" r="5" fill="#F7A1B5" opacity=".8"/>
-    <path d="M52 72 q8 8 16 0" stroke="#26324A" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
-  <div class="say" id="say">مرحبًا! أنا نُجَيْمة، نجمةُ «كون». سأرافقُك في رحلتِك بينَ العوالم ✨</div>
-</div>
+
 
 <script>
 const W=[
@@ -741,9 +734,7 @@ function markSeen(i){if(!seen.includes(i)){seen.push(i);try{localStorage.setItem
   paintSeen();say(seen.length===W.length?'مذهل! اكتشفْتَ كلَّ عوالمِ «كون» 🏆':`رائع! اكتشفْتَ ${AR(seen.length)} من ${AR(W.length)} عوالم ⭐`)}}
 paintSeen();
 /* نُجَيْمة */
-const buddy=document.getElementById('buddy'),sayEl=document.getElementById('say');
-let bT=null;function say(t){sayEl.textContent=t;buddy.classList.remove('hide');clearTimeout(bT);bT=setTimeout(()=>buddy.classList.add('hide'),innerWidth<760?4000:7000)}
-document.getElementById('buddyBtn').onclick=()=>buddy.classList.toggle('hide');
+function say(){}
 const MSG={home:'مرحبًا! أنا نُجَيْمة، نجمةُ «كون». اختَرْ مجرّةً لنبدأَ الرّحلة ✨',how:'في «كون» كلُّ درسٍ عالمٌ له قصّةٌ وشخصيّة 🌍',grammar:'هنا مجرّةُ الأنماطِ اللّغويّة 🌿 عوالمُ الجملةِ والأفعالِ والضّمائرِ والأمرِ والإشارةِ والرّبط.',spelling:'وصلْنا إلى مجرّةِ الإملاء ✏️ هنا نكتبُ الهمزاتِ والعلاماتِ بلا خطأ!',reading:'أهلًا بكم في مجرّةِ القراءة 📖 هنا نعيشُ النّصَّ ونفكّرُ فيه!'};
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&MSG[e.target.id]){say(MSG[e.target.id]);document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('on',a.dataset.sec===e.target.id))}}),{threshold:.4});
 ['home','how','grammar','spelling','reading'].forEach(id=>secIO.observe(document.getElementById(id)));
