@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<script>/*kawn-rot*/(function(){
+/* الهاتف العموديّ: يظهرُ الدّرسُ معتدلًا، وزرُّ «ملء الشّاشة» يديرُه ليملأَ الشّاشةَ بالعرض */
+var D=document.documentElement,W=window;
+function lbl(){var bf=document.getElementById('bFull');if(!bf)return;var f=!!(document.fullscreenElement||document.webkitFullscreenElement)||D.classList.contains('vrot');var tw=document.createTreeWalker(bf,4),n;while((n=tw.nextNode())){if(/ملء الشّ?اشة/.test(n.data))n.data=f?n.data.replace(/(إلغاء )?ملء الشّ?اشة/,'إلغاء ملء الشاشة'):n.data.replace(/إلغاء ملء الشّ?اشة/,'ملء الشاشة')}}
+document.addEventListener('fullscreenchange',function(){setTimeout(lbl,60)});document.addEventListener('webkitfullscreenchange',function(){setTimeout(lbl,60)});
+var dW=Object.getOwnPropertyDescriptor(W,'innerWidth')||Object.getOwnPropertyDescriptor(Window.prototype,'innerWidth');
+var dH=Object.getOwnPropertyDescriptor(W,'innerHeight')||Object.getOwnPropertyDescriptor(Window.prototype,'innerHeight');
+if(!dW||!dH||!dW.get)return;
+var rw=function(){return dW.get.call(W)},rh=function(){return dH.get.call(W)};
+var phone=false;try{phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600}catch(e){}
+if(!phone)return;
+var on=false,force=false;
+function apply(){var w=rw(),h=rh();on=force&&h>w*1.05;D.classList.toggle('kport',!on&&h>w*1.05);D.classList.toggle('vrot',on);
+  D.style.setProperty('--kvw',h+'px');D.style.setProperty('--kvh',w+'px');D.style.setProperty('--krw',w+'px');lbl()}
+var st=document.createElement('style');
+st.textContent='html.vrot,html.vrot body{overflow:hidden}html.vrot body{position:fixed;left:0;top:0;margin:0;width:var(--kvw);height:var(--kvh);transform-origin:0 0;transform:translateX(var(--krw)) rotate(90deg)}';
+(document.head||D).appendChild(st);
+try{Object.defineProperty(W,'innerWidth',{configurable:true,get:function(){return on?rh():rw()}});
+  Object.defineProperty(W,'innerHeight',{configurable:true,get:function(){return on?rw():rh()}})}catch(e){}
+function patch(proto){if(!proto)return;var dx=Object.getOwnPropertyDescriptor(proto,'clientX'),dy=Object.getOwnPropertyDescriptor(proto,'clientY');if(!dx||!dy||!dx.get)return;
+  Object.defineProperty(proto,'clientX',{configurable:true,get:function(){return on?dy.get.call(this):dx.get.call(this)}});
+  Object.defineProperty(proto,'clientY',{configurable:true,get:function(){return on?rw()-dx.get.call(this):dy.get.call(this)}})}
+patch(W.MouseEvent&&MouseEvent.prototype);patch(W.Touch&&Touch.prototype);
+var gb=Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect=function(){var r=gb.call(this);if(!on)return r;var w=rw();
+  var x=r.top,y=w-r.right,ww=r.height,hh=r.width;
+  return {x:x,y:y,left:x,top:y,width:ww,height:hh,right:x+ww,bottom:y+hh,toJSON:function(){return this}}};
+apply();
+var t=null;function re(){apply();clearTimeout(t);t=setTimeout(function(){apply();try{W.dispatchEvent(new Event('resize'))}catch(e){}},350)}
+
+/* زرّ ملء الشّاشة: في الهاتف العموديّ يظهرُ الدّرسُ معتدلًا، وبالضّغطِ يملأُ الشّاشةَ بالعرض */
+function goLand(){force=true;try{var fe=D.requestFullscreen||D.webkitRequestFullscreen;if(fe){var pr=fe.call(D);if(pr&&pr.then)pr.then(function(){try{screen.orientation.lock('landscape').then(function(){re()}).catch(function(){})}catch(e){}}).catch(function(){})}}catch(e){}re()}
+function goPort(){force=false;try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}re()}
+W.kawnLand=goLand;
+function ui(){if(document.getElementById('kLand'))return;var s2=document.createElement('style');
+ s2.textContent='#kLand{position:fixed;z-index:2147482000;border:0;font-family:inherit;font-weight:800;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}'+
+ '#kLand{left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1E4FA8;color:#fff;border-radius:30px;padding:12px 26px;font-size:17px}'+
+  'html.kport #kLand{display:block}';
+ document.head.appendChild(s2);
+ var a=document.createElement('button');a.id='kLand';a.type='button';a.textContent='⛶ ملء الشّاشة';a.onclick=function(e){e.stopPropagation();goLand()};
+ document.body.appendChild(a);
+ var bf=document.getElementById('bFull');if(bf)bf.addEventListener('click',function(e){if(on){e.stopImmediatePropagation();e.preventDefault();goPort()}else if(rh()>rw()*1.05){e.stopImmediatePropagation();e.preventDefault();goLand()}},true)}
+if(document.body)ui();else document.addEventListener('DOMContentLoaded',ui);
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&force){force=false;re()}});
+W.addEventListener('orientationchange',re);
+var lw=rw(),lh=rh();W.addEventListener('resize',function(){var w=rw(),h=rh();if((w>h)!==(lw>lh)){lw=w;lh=h;re()}else{lw=w;lh=h;apply()}},true);
+})();</script>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="kawn-icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ليلة القرنقشوه: المذكر والمؤنث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --wall:#F6E7C8;--wood:#8A5A33;--wood2:#5E3A1E;--ink:#2B2A3A;--ink2:#5D6075;--paper:#FFFBF2;
+  --M:#2F6FE0;--Ml:#E3EDFD;--F:#E5484D;--Fl:#FDE6E6;--gold:#F2B33D;--ok:#2EAD65;--bad:#E23B3B;--ol:#4A2E1C;
+  --ui:"Baloo Bhaijaan 2","Noto Naskh Arabic","Tahoma",sans-serif;--word:"Noto Naskh Arabic","Traditional Arabic","Tahoma",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#3A2414}
+body{font-family:var(--ui);color:var(--ink);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+svg{display:block}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden;background:var(--wall)}
+#bg,.souq{position:absolute;inset:0;width:1600px;height:900px}
+.w{font-family:var(--word);font-weight:700}
+.M{color:var(--M)}.F{color:var(--F)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.slide.active{opacity:1;visibility:visible}
+.card{position:absolute;left:40px;right:40px;top:62px;bottom:72px;background:var(--paper);border-radius:34px;box-shadow:0 18px 40px rgba(70,40,10,.25);border:8px solid #C99B5E;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14'%3E%3Cpath d='M0 14 L12 0 L24 14Z' fill='%23B23A48'/%3E%3Cpath d='M24 14 L36 0 L48 14Z' fill='%232F4FA8'/%3E%3Ccircle cx='24' cy='4' r='2.4' fill='%23F2B33D'/%3E%3C/svg%3E") repeat-x}
+.head{position:absolute;right:46px;top:26px;left:300px}
+.head h2{margin:0;font-size:46px;line-height:1.25;color:var(--ink)}
+.head p{margin:8px 0 0;font-size:24px;line-height:1.4;color:var(--ink2);font-weight:700}
+.num{position:absolute;top:26px;left:24px;background:var(--wood);color:#FFE7B0;border-radius:18px;padding:4px 18px;font-size:22px;font-weight:800}
+.content{position:absolute;right:40px;left:40px;top:134px;bottom:132px}
+.band{position:absolute;left:30px;right:30px;bottom:12px;height:110px;display:flex;gap:18px;align-items:center}
+.task{flex:1;background:#FFF1D6;border-radius:22px;padding:12px 22px;font-size:24px;font-weight:700;line-height:1.5;border:3px dashed #E9C98C}
+.task b{color:var(--wood);margin-left:8px}
+.guide{display:flex;align-items:flex-end;gap:10px;flex:0 0 640px;height:110px}
+.guide .gH{width:104px;height:110px;flex:none;border-radius:50% 50% 18px 18px;background:#FFE7B0;border:4px solid #E2C98F;overflow:hidden}
+.guide .gH svg{width:100%;height:100%}
+.bubble{position:relative;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:12px 20px;font-size:22px;font-weight:700;line-height:1.5;flex:1;min-height:70px}
+.bubble::before{content:"";position:absolute;right:-16px;bottom:18px;border:10px solid transparent;border-left-color:var(--ink)}
+.btn{border:0;border-radius:20px;padding:10px 24px;font-size:26px;font-weight:800;color:#fff;background:var(--wood);box-shadow:0 6px 0 var(--wood2);transition:transform .1s;display:inline-flex;align-items:center;gap:10px}
+.btn svg{width:34px;height:34px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--wood2)}
+.btn.lt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #D9C8A6;border:3px solid #E9D8B6}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #B9851C}
+.btn:disabled{opacity:.45}
+.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+@keyframes popIn{from{transform:scale(.4);opacity:0}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+/* الأدوات */
+#tools{position:absolute;top:12px;left:16px;display:flex;gap:10px;z-index:50}
+#tools a,#tools button{border:0;height:42px;padding:0 16px;border-radius:21px;background:rgba(255,255,255,.92);color:var(--ink);font-size:19px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+#tools svg{width:22px;height:22px}
+#nav2{position:absolute;bottom:10px;left:40px;display:flex;gap:10px;align-items:center;z-index:50}
+#nav2 button{border:0;border-radius:18px;height:50px;padding:0 18px;font-size:21px;font-weight:800;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18);display:inline-flex;align-items:center;gap:6px}
+#nav2 button svg{width:22px;height:22px}
+#nav2 button.main{background:var(--M);color:#fff}
+#nav2 button:disabled{opacity:.4}
+#counter{font-weight:800;font-size:20px;color:#FFE7B0;min-width:60px;text-align:center}
+#credit{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,231,176,.8);z-index:49;pointer-events:none}
+#notes{position:absolute;right:16px;top:64px;width:560px;max-height:700px;overflow:auto;background:#2B2A3A;color:#FFF6E2;border-radius:22px;padding:20px 24px;z-index:60;font-size:21px;line-height:1.7;display:none;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#notes.open{display:block}
+#notes h3{margin:0 0 8px;color:var(--gold)}#notes dt{color:#9EC2FF;font-weight:800}#notes dd{margin:0 0 8px}
+/* البلاط */
+.tile{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:24px;background:#fff;border:6px solid;box-shadow:0 8px 0 rgba(0,0,0,.12);touch-action:none}
+.tile.M{border-color:var(--M);background:var(--Ml)}.tile.F{border-color:var(--F);background:var(--Fl)}
+.tile .w{line-height:1.3;color:var(--ink)}
+.tile .pole{position:absolute;top:-22px;width:40px;height:40px}
+.ico{width:96px;height:96px}
+/* الاكتشاف */
+.disc{background:#fff;border-radius:22px;padding:12px 20px;border-right:12px solid var(--gold);font-size:23px;font-weight:700;line-height:1.55;opacity:.35;transition:opacity .4s}
+.disc.ready,.disc.open{opacity:1}
+.disc .a{display:none}.disc.open .a{display:block;animation:popIn .5s}.disc.open .q{display:none}
+.disc .rv{display:none;margin-top:8px;font-size:22px;padding:6px 16px}.disc .rv svg{width:28px;height:28px}
+.disc.ready .rv{display:inline-flex}
+.log{background:#fff;border-radius:22px;padding:10px 20px;border:3px solid #EFE2C6;flex:1;overflow:hidden}
+.log h4{margin:0 0 6px;font-size:24px;color:var(--ink2)}
+.log .row{font-family:var(--word);font-size:30px;font-weight:700;line-height:1.6;animation:popIn .4s}
+.fb{font-size:26px;font-weight:800;min-height:36px;text-align:center}
+
+.s1 .scene{position:absolute;inset:0}
+.s1 .envW{position:absolute;left:50%;top:324px;width:600px;margin-left:-300px;transition:transform .8s,opacity .6s;z-index:5}
+.s1 .env{width:600px;height:470px;display:block;margin:0 auto}
+.s1 .env .flap{transform-origin:210px 46px;transition:transform .8s}
+.s1.open .env .flap{transform:scaleY(-1)}
+.s1.open .envW{opacity:0}
+.s1 .go1{position:absolute;left:50%;top:222px;transform:translateX(-50%);z-index:6;font-size:34px;padding:14px 44px}
+.s1.open .go1{display:none}
+.s1 .inv{position:absolute;left:50%;top:120px;width:760px;margin-left:-380px;background:#FFF6E2;border:10px double #B42F35;border-radius:30px;padding:22px 30px;text-align:center;opacity:0;transform:scale(.5);transition:.7s .6s cubic-bezier(.3,1.5,.5,1);z-index:4;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.s1.open .inv{opacity:1;transform:none}
+.s1 .inv h1{margin:0;font-size:60px;line-height:1.25;color:#B42F35}
+.s1 .inv p{margin:6px 0 0;font-size:32px;font-weight:800;color:var(--ink)}
+.s1 .inv small{display:block;margin-top:6px;font-size:24px;font-weight:700;color:var(--ink2)}
+.s1 .ppl{position:absolute;bottom:96px;opacity:0;transform:translateY(40px);transition:.6s 1.4s cubic-bezier(.3,1.4,.5,1);z-index:4}
+.s1.open .ppl{opacity:1;transform:none}
+.s1 .ppl svg{width:100%;height:100%}
+.s1 .say1{position:absolute;left:470px;bottom:330px;width:460px;opacity:0;transition:.5s 2s;z-index:6;font-size:24px}
+.s1 .say1::before{right:auto;left:-16px;border-left-color:transparent;border-right-color:var(--ink)}
+.s1.open .say1{opacity:1}
+.ttl1{position:absolute;top:56px;left:0;right:0;text-align:center;z-index:3;transition:opacity .4s}
+.ttl1 h1{margin:0;font-size:80px;color:#fff;-webkit-text-stroke:3px #1B2540;paint-order:stroke fill;text-shadow:0 6px 0 #1B2540;line-height:1.2}
+.ttl1 p{margin:8px 0 0;font-size:32px;font-weight:800;color:#FFE7B0}
+.s1.open .ttl1{opacity:0}
+/* ٢ البابان */
+.doors{display:flex;gap:28px;height:100%;align-items:stretch}
+.door{flex:0 0 340px;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
+.door .sgn{white-space:nowrap;border-radius:16px;padding:2px 20px;color:#fff;font-size:26px;font-weight:800;border:3px solid var(--ol);z-index:2}
+.door.M .sgn{background:var(--M)}.door.F .sgn{background:var(--F)}
+.door .dsv{width:230px;height:250px}.door .dsv svg{width:100%;height:100%;overflow:visible}
+.door .leafR,.door .leafL{transition:transform .5s}
+.door .leafR{transform-origin:272px 200px}.door .leafL{transform-origin:28px 200px}
+.door.opening .dsv{animation:bounce .5s}@keyframes bounce{40%{transform:scale(1.08,.92)}70%{transform:scale(.96,1.04)}}
+.door .lst{width:100%;min-height:64px;background:#FFF6E2;border:3px solid #E2C98F;border-radius:16px;padding:4px 10px;display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;align-content:flex-start}
+.door .lst .gw{display:flex;align-items:center;gap:4px;font-family:var(--word);font-size:26px;font-weight:700;line-height:1.35;animation:popIn .4s}
+.door .mk{display:none;font-family:var(--word);font-size:20px;background:#C2306A;color:#fff;border-radius:8px;padding:0 6px}
+.door.show .mk{display:inline-block;animation:popIn .5s}
+.mid2{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;background:#FFF6E4;border-radius:26px;padding:14px 16px;position:relative}
+.guest{width:270px;height:210px;gap:10px;padding-top:6px;cursor:grab;touch-action:none;z-index:6;background:#fff;border-color:#C9A35A}
+.guest .w{font-size:48px}
+.guest .ico{width:84px;height:84px}.guest .w{line-height:1.5}.guest::before,.guest::after{content:"";position:absolute;top:50%;width:34px;height:60px;margin-top:-30px;background:#F2B33D;border:4px solid var(--ol)}.guest::before{right:-38px;clip-path:polygon(0 50%,100% 0,100% 100%)}.guest::after{left:-38px;clip-path:polygon(100% 50%,0 0,0 100%)}
+.guest.drag{cursor:grabbing;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+.guest.back{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.q2{font-size:24px;font-weight:800;color:var(--ink2);text-align:center}
+.cntA{position:absolute;left:12px;top:10px;font-size:22px;font-weight:800;background:#fff;border-radius:14px;padding:2px 12px;border:3px solid #EFE2C6}
+/* ٣ الحنّاء */
+.hen{display:flex;gap:40px;height:100%;align-items:center}
+.hen .hand{width:250px;height:375px;flex:none}
+.hrules{flex:1;display:flex;flex-direction:column;gap:14px}
+.hr{display:flex;align-items:center;gap:20px;background:#fff;border-radius:20px;padding:10px 20px;border:3px solid #EFE2C6}
+.hr .mkB{flex:none;width:96px;height:70px;border-radius:16px;background:#C2306A;color:#fff;font-family:var(--word);font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hr .mkB.none{background:var(--M);font-family:var(--ui);font-size:22px}
+.hr .tx{font-size:28px;font-weight:800;line-height:1.4}
+.hr .ex{font-family:var(--word);font-size:32px;color:var(--ink2);font-weight:700}
+/* ٤ ارسموا */
+.paint{display:flex;gap:30px;height:100%;align-items:center}
+.paintC{flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;background:#FFF6E4;border-radius:26px;padding:20px;height:100%;justify-content:center}
+.wcard{width:330px;height:210px;gap:10px;border-radius:26px;background:#fff;border:6px solid #E2C98F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.wcard .w{font-size:54px;line-height:1.5}
+.wcard .ico{width:84px;height:84px}
+.mopts{display:flex;gap:16px}
+.mopts button{min-width:130px;height:84px;border-radius:20px;border:4px solid #C2306A;background:#fff;font-family:var(--word);font-size:40px;font-weight:700;color:#C2306A}
+.mopts button.nn{font-family:var(--ui);font-size:26px;color:var(--M);border-color:var(--M)}
+.paintH{flex:0 0 300px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.paintH .jar{width:220px;height:300px}
+.hn{animation:popIn .5s}
+/* ٥ بلا نقش */
+.nm{display:flex;gap:30px;height:100%}
+.nmC{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;background:#FFF6E4;border-radius:26px;padding:16px;position:relative}
+.nmC .seif{position:absolute;right:14px;bottom:0;width:150px;height:225px}
+.say2{display:flex;gap:18px}
+.say2 button{min-width:230px;height:86px;border-radius:20px;border:4px solid #E2C98F;background:#fff;font-family:var(--word);font-size:40px;font-weight:700;color:var(--ink)}
+.nmR{flex:0 0 420px;display:flex;flex-direction:column;gap:12px}
+/* ٦ الفانوس */
+.kin{display:flex;gap:30px;height:100%;align-items:center}
+.kinL{flex:1;display:flex;justify-content:center}
+.fcard{width:640px;height:400px;perspective:1600px}
+.fin{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,1.4,.5,1);transform-style:preserve-3d}
+.fcard.on .fin{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;border-radius:30px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 28px rgba(0,0,0,.18)}
+.fc.f{background:radial-gradient(circle,#3B3F6B,#1B2540);border:10px solid #F2B33D}
+.fc.f .lan{width:170px;height:240px}
+.fc.b{background:#fff;border:10px solid var(--gold);transform:rotateY(180deg);justify-content:space-evenly;padding:16px}
+.fc.b .ico{width:130px;height:130px}
+.fc.b .w{font-size:66px;line-height:1.5}
+.fc.b .ph{font-family:var(--word);font-size:50px;font-weight:700;min-height:76px;opacity:0;transition:opacity .4s}
+.fc.b .ph.on{opacity:1}
+.kinR{flex:0 0 430px;display:flex;flex-direction:column;gap:16px;align-items:center}
+.rule6{display:flex;gap:12px;width:100%}
+.rule6 div{flex:1;border-radius:20px;padding:12px;text-align:center;font-size:34px;font-weight:800;color:#fff;font-family:var(--word)}
+.timer{position:relative;width:130px;height:130px}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;color:var(--wood)}
+/* ٧ الخيّاط */
+.tail{display:flex;gap:30px;height:100%}
+.tailC{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:40px;background:#FFF6E4;border-radius:26px}
+.dressW{position:relative;width:260px;height:170px}
+.dressW .candy{width:100%;height:100%}
+.dressW.done .dress path:nth-child(2){fill:#E5484D;stroke-dasharray:none}
+.tw{position:relative;width:360px;height:230px;gap:8px;border-radius:26px;background:#fff;border:6px solid var(--M);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tw.F{border-color:var(--F)}
+.tw .w{font-size:58px;line-height:1.5}
+.tw .ico{width:90px;height:90px}
+.spools{position:absolute;left:24px;top:24px;display:flex;flex-direction:column;gap:14px}
+.spool{width:110px;height:86px;border-radius:18px;background:#C2306A;color:#fff;font-family:var(--word);font-size:44px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;border:4px solid var(--ol);box-shadow:0 6px 0 rgba(0,0,0,.2);z-index:5}
+.spool.back{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.tailR{flex:0 0 380px;display:flex;flex-direction:column;gap:12px}
+/* ٨ الزّفّة */
+.race{display:flex;gap:24px;height:100%}
+.team{flex:1;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.team.a{background:linear-gradient(#E7F0FF,#D3E3F7)}.team.b{background:linear-gradient(#FFF0E0,#F9DDC0)}
+.team h3{margin:0;font-size:32px}
+.team .sc{font-size:24px;font-weight:800;color:var(--ink2)}.team .sc b{font-size:40px;color:var(--ink)}
+.team .bt{display:flex;gap:12px}
+.team .bt button{width:170px;height:84px;border-radius:22px;border:5px solid #fff;font-size:30px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.team .bt button.m{background:var(--M)}.team .bt button.f{background:var(--F)}
+.team .zf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:auto;min-height:120px;align-content:flex-end}
+.team .zf svg{width:64px;height:38px;animation:popIn .4s}
+.mid8{flex:0 0 470px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;border-radius:26px;border:4px solid #EFE2C6}
+.mid8 .ico{width:110px;height:110px}
+.mid8 .w{font-size:62px;line-height:1.5}.mid8 .ico{margin-bottom:4px}
+/* ٩ الختام */
+.s9 .night{position:absolute;inset:0}
+.end{display:flex;gap:26px;height:100%}
+.recap{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.recap>div{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:8px 18px;font-size:26px;font-weight:700;line-height:1.45;border:3px solid #EFE2C6}
+.recap .ic{flex:none;width:96px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--word);font-size:32px;font-weight:700}
+.recap .ex{font-family:var(--word);font-size:28px;color:var(--ink2)}
+.photo{flex:0 0 470px;border-radius:24px;background:#FFF6E2;border:10px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.25);transform:rotate(-2deg);display:flex;flex-direction:column;align-items:center;padding:12px;gap:6px}
+.photo .ppl2{display:flex;align-items:flex-end;justify-content:center;height:230px;background:linear-gradient(#2E3266,#4A3B5E);border-radius:14px;width:100%;padding-top:10px}
+.photo .ppl2 svg{height:200px;width:110px;margin:0 -14px}
+.photo h4{margin:0;font-size:28px;color:#B42F35}
+.photo input{width:90%;font-family:var(--word);font-size:30px;font-weight:700;text-align:center;border:0;border-bottom:4px dashed #B42F35;background:transparent;margin:6px 0 14px;padding-bottom:4px;color:var(--ink);user-select:text}
+.photo input:focus{outline:none}
+.photo p{margin:0;font-size:20px;font-weight:700;color:var(--ink2)}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:40}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="bg"></div>
+<div id="tools"><a href="index.html"><i data-ui="sun"></i>كون</a><button id="bSound"><i data-ui="sound"></i><span>الصوت</span></button><button id="bFull"><i data-ui="full"></i>ملء الشاشة</button><button id="bNotes"><i data-ui="notes"></i>ملاحظات المعلمة</button></div>
+
+<!-- ١ الدّعوة -->
+<section class="slide s1 active">
+  <div class="ttl1"><h1>ليلةُ القرنقشوه</h1><p>اطرقوا البابَ… فالحلوى تنتظرُكم!</p></div>
+  <div class="envW" id="env1"></div>
+  <button class="btn gold go1" id="go1">اطرقوا الباب</button>
+  <div class="inv"><h1>ليلةُ القرنقشوه في حارةِ العقر</h1><p>المذكّرُ والمؤنّث</p><small>«قرنقشوه يو النّاس… عطونا شويّة حلواه!»</small></div>
+  <div class="ppl" id="pS1" style="right:150px;width:240px;height:360px"></div>
+  <div class="ppl" id="pB1" style="left:170px;width:180px;height:270px;transition-delay:1.6s"></div>
+  <div class="ppl" id="pG1" style="left:330px;width:180px;height:270px;transition-delay:1.8s"></div>
+  <div class="bubble say1">أهلًا يا صغار! أنا <b class="M">العمّ سيف</b>. في الحارةِ هدايا كثيرة… ضعوا كلَّ هديّةٍ في كيسِها الصّحيح!</div>
+  <template class="notes"><h3>١. ليلة القرنقشوه</h3><dl>
+   <dt>التنفيذ</dt><dd>يضغط طالب «اطرقوا الباب» فينفتح باب البيت ويظهر العمّ سيف والطفلان بأكياسهما. لا تذكري القاعدة.</dd>
+   <dt>سؤال تمهيدي</dt><dd>«مَن خرج ليلة القرنقشوه؟ ماذا جمع؟» ثم «حين نشير إلى ولد نقول: هذا… وإلى بنت؟» (هذه).</dd>
+   <dt>الزمن</dt><dd>دقيقتان</dd></dl></template>
+</section>
+
+<!-- ٢ البابان -->
+<section class="slide s2">
+  <div class="card"><div class="num">أكياس</div>
+    <div class="head"><h2>الكيسان</h2><p>ضعوا كلَّ هديّةٍ في كيسِها</p></div>
+    <div class="content"><div class="doors">
+      <div class="door M" id="dM"><span class="sgn">الكيسُ الأزرق · هذا</span><div class="dsv" id="dsM"></div><div class="lst" id="lM"></div></div>
+      <div class="mid2"><span class="cntA" id="c2">٠ / ٨</span>
+        <div class="tile guest" id="gs2"><span id="gi2"></span><span class="w" id="gw2"></span></div>
+        <div class="q2" id="q2">قولوا: هذا… أم هذه…؟ ثمّ اسحبوا الحلوى إلى كيسِها.</div>
+        <div class="disc" id="dc2" style="width:100%"><div class="q">ماذا تحملُ كلماتُ الكيسِ الأحمرِ في آخرِها؟ <button class="btn gold rv"><i data-ui="bulb"></i>اكشفوا السّرّ</button></div>
+          <div class="a">تحملُ <b style="color:#C2306A">شريطَ التّأنيث</b>: التّاءَ المربوطة (ـة)، أو الألفَ المقصورة (ـى)، أو الألفَ الممدودة (ـاء).</div></div>
+      </div>
+      <div class="door F" id="dF"><span class="sgn">الكيسُ الأحمر · هذه</span><div class="dsv" id="dsF"></div><div class="lst" id="lF"></div></div>
+    </div></div>
+    <div class="band"><div class="task"><b>تذكّروا:</b>نقولُ للمذكّرِ <span class="M">هذا</span>، وللمؤنّثِ <span class="F">هذه</span>.</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble" id="b2">الهدايا كثيرة! مَن يرتّبُها في الأكياس؟</div></div></div>
+  </div>
+  <template class="notes"><h3>٢. الكيسان</h3><dl>
+   <dt>الهدف</dt><dd>تصنيف الكلمات إلى مذكر ومؤنث، ثم ملاحظة علامات التأنيث.</dd>
+   <dt>التنفيذ</dt><dd>يسحب الطالب الحلوى إلى الكيس، بعد أن يقول بصوت عالٍ: «هذا قلمٌ» أو «هذه تفّاحةٌ». بعد الحلوى الثماني يظهر سؤال الاكتشاف، وبعد كشفه تظهر الأشرطة بجانب كلمات الكيس الأحمر.</dd>
+   <dt>الإجابات</dt><dd>الكيس الأزرق: قلمٌ، كتابٌ، مفتاحٌ. الكيس الأحمر: تفّاحةٌ، حلوى، حمراءُ (الحلوى الحمراء)، كرةٌ، كمّثرى.</dd>
+   <dt>الزمن</dt><dd>٥ دقائق</dd></dl></template>
+</section>
+
+<!-- ٣ الحنّاء -->
+<section class="slide s3">
+  <div class="card"><div class="num">قاعدة</div>
+    <div class="head"><h2>أشرطةُ الحلوى</h2><p>علاماتُ التّأنيثِ شريطٌ في آخرِ الكلمة</p></div>
+    <div class="content"><div class="hen">
+      <div id="hand3"></div>
+      <div class="hrules">
+        <div class="hr"><span class="mkB">ـة</span><span class="tx">التّاءُ المربوطة<br><span class="ex">تُفّاحَةٌ، كُرَةٌ، تَمْرَةٌ</span></span></div>
+        <div class="hr"><span class="mkB">ـى</span><span class="tx">الألفُ المقصورة<br><span class="ex">حَلْوى، كُمَّثْرى</span></span></div>
+        <div class="hr"><span class="mkB">ـاء</span><span class="tx">الألفُ الممدودة<br><span class="ex">حَمْراءُ، صَفْراءُ، بَيْضاءُ</span></span></div>
+        <div class="hr"><span class="mkB none">بلا شريط</span><span class="tx">المذكّرُ لا يحملُ علامة<br><span class="ex">قَلَمٌ، كِتابٌ، مِفْتاحٌ</span></span></div>
+      </div>
+    </div></div>
+    <div class="band"><div class="task"><b>اقرؤوا:</b>كلَّ علامةٍ مع أمثلتِها، وأضيفوا مثالًا من عندِكم.</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble">كلماتُ الكيسِ الأحمرِ مربوطةٌ بشريطٍ في آخرِها!</div></div></div>
+  </div>
+  <template class="notes"><h3>٣. أشرطة الحلوى (شريحة هادئة)</h3><dl>
+   <dt>الهدف</dt><dd>تثبيت علامات التأنيث الثلاث بعد اكتشافها.</dd>
+   <dt>التنفيذ</dt><dd>اقرؤوا الصفوف معًا، واطلبي من كل طالب مثالًا جديدًا لكل علامة.</dd>
+   <dt>الزمن</dt><dd>دقيقتان</dd></dl></template>
+</section>
+
+<!-- ٤ ارسموا الحنّاء -->
+<section class="slide s4">
+  <div class="card"><div class="num">أشرطة</div>
+    <div class="head"><h2>اربطوا الشّريط</h2><p>أيُّ شريطٍ في آخرِ الكلمة؟</p></div>
+    <div class="content"><div class="paint">
+      <div class="paintC">
+        <div class="wcard" id="wc4"><span id="wi4"></span><span class="w" id="ww4"></span></div>
+        <div class="mopts" id="mo4"><button data-m="ة">ـة</button><button data-m="ى">ـى</button><button data-m="اء">ـاء</button><button class="nn" data-m="0">بلا شريط</button></div>
+        <div class="fb" id="fb4"></div>
+      </div>
+      <div class="paintH"><div id="hand4"></div><div class="cnt3" style="font-size:24px;font-weight:800">في المرطبان: <b id="c4">٠ / ٨</b></div></div>
+    </div></div>
+    <div class="band"><div class="task"><b>انظروا:</b>إلى آخرِ الكلمة… ثمّ اختاروا شريطَها.</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble" id="b4">كلُّ شريطٍ صحيحٍ يضعُ حلوى في المرطبان!</div></div></div>
+  </div>
+  <template class="notes"><h3>٤. اربطوا الشريط</h3><dl>
+   <dt>التنفيذ</dt><dd>تظهر كلمة، ويختار الطالب علامتها أو «بلا شريط». كل إجابة صحيحة تضيف حلوى إلى المرطبان.</dd>
+   <dt>الإجابات</dt><dd>تمرةٌ (ـة)، كمّثرى (ـى)، حمراءُ (ـاء)، دفترٌ (بلا شريط)، كرةٌ (ـة)، حلوى (ـى)، مفتاحٌ (بلا شريط)، صفراءُ (ـاء).</dd>
+   <dt>الزمن</dt><dd>٤ دقائق</dd></dl></template>
+</section>
+
+<!-- ٥ بلا نقش -->
+<section class="slide s5">
+  <div class="card"><div class="num">لغز</div>
+    <div class="head"><h2>هدايا بلا شريط</h2><p>طرقْنا بابًا… فأعطَونا هدايا بلا شريط! إلى أيِّ كيس؟</p></div>
+    <div class="content"><div class="nm">
+      <div class="nmC">
+        <div class="wcard" id="wc5"><span id="wi5"></span><span class="w" id="ww5"></span></div>
+        <div class="q2">قولوها بصوتٍ عالٍ… أيُّ الجملتينِ أصحّ؟</div>
+        <div class="say2" id="sy5"></div>
+        <div class="fb" id="fb5"></div>
+        <div class="seif" id="seif5"></div>
+      </div>
+      <div class="nmR">
+        <div class="log"><h4>دفترُ العمّ سيف:</h4><div id="lg5"></div></div>
+        <div class="disc" id="dc5"><div class="q">هذه الكلماتُ بلا شريط… فكيف عرفنا كيسَها؟ <button class="btn gold rv"><i data-ui="bulb"></i>اكشفوا السّرّ</button></div>
+          <div class="a">نختبرُ الكلمةَ بـ<b class="M">هذا</b> و<b class="F">هذه</b>: نقولُ «هذه كأسٌ» فهي مؤنّثة، و«هذا كوبٌ» فهو مذكّر. بعضُ المؤنّثِ لا يحملُ علامة.</div></div>
+      </div>
+    </div></div>
+    <div class="band"><div class="task"><b>جرّبوا:</b>قولوا الجملتينِ بصوتٍ عالٍ، وأيُّهما تبدو صحيحة؟</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble" id="b5">هدايا بلا شريط! حِرتُ في أمرِها… ساعدوني!</div></div></div>
+  </div>
+  <template class="notes"><h3>٥. هدايا بلا شريط</h3><dl>
+   <dt>الهدف</dt><dd>اكتشاف اختبار «هذا وهذه» للمؤنث الذي لا يحمل علامة.</dd>
+   <dt>التنفيذ</dt><dd>يقرأ الصف الجملتين بصوت عالٍ، ثم يختار طالب الصحيحة. بعد الكلمات الأربع يظهر سؤال الاكتشاف.</dd>
+   <dt>الإجابات</dt><dd>هذه كأسٌ، هذا كوبٌ، هذه قِدرٌ، هذا صحنٌ.</dd>
+   <dt>الزمن</dt><dd>٤ دقائق</dd></dl></template>
+</section>
+
+<!-- ٦ الفانوس -->
+<section class="slide s6">
+  <div class="card"><div class="num">حركة</div>
+    <div class="head"><h2>فانوسُ هذا وهذه</h2><p>ارفعوا الفانوس… وقولوا معًا: هذا أم هذه؟</p></div>
+    <div class="content"><div class="kin">
+      <div class="kinL"><div class="fcard" id="fc6"><div class="fin"><div class="fc f" id="fcf6"></div><div class="fc b"><span id="ic6"></span><span class="w" id="w6"></span><div class="ph" id="ph6"></div></div></div></div></div>
+      <div class="kinR">
+        <div class="rule6"><div style="background:var(--M)">هذا</div><div style="background:var(--F)">هذه</div></div>
+        <div class="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#EFE2C6" stroke-width="10"/><circle id="tr6" cx="50" cy="50" r="44" fill="none" stroke="#F2B33D" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b id="tn6">٥</b></div>
+        <button class="btn gold" id="fl6"><i data-ui="card"></i>ارفعوا الفانوس</button>
+        <button class="btn lt" id="rv6" disabled><i data-ui="eye"></i>اكشفوا</button>
+        <div style="font-size:22px;font-weight:800;color:var(--ink2)" id="c6">الكلمات: ٠ / ٨</div>
+      </div>
+    </div></div>
+    <div class="band"><div class="task"><b>معًا:</b>قولوا «هذا…» أو «هذه…» قبلَ أن ينتهيَ الوقت.</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble" id="b6">ارفعوا الفانوس… وأسمعوني أصواتَكم!</div></div></div>
+  </div>
+  <template class="notes"><h3>٦. فانوس هذا وهذه</h3><dl>
+   <dt>التنفيذ</dt><dd>اقلبي البطاقة، فيقول الصف كله «هذا…» أو «هذه…» خلال ٥ ثوانٍ، ثم «اكشفوا». يمكن أن يرفع الأولاد أيديهم لـ«هذا» والبنات لـ«هذه».</dd>
+   <dt>البطاقات</dt><dd>كأسٌ (هذه)، كوبٌ (هذا)، قِدرٌ (هذه)، كتابٌ (هذا)، تفّاحةٌ (هذه)، صحنٌ (هذا)، حلوى (هذه)، قلمٌ (هذا).</dd>
+   <dt>الزمن</dt><dd>٤ دقائق</dd></dl></template>
+</section>
+
+<!-- ٧ الخيّاط -->
+<section class="slide s7">
+  <div class="card"><div class="num">تغليف</div>
+    <div class="head"><h2>ورشةُ التّغليف</h2><p>اربطوا للكلمةِ شريطًا… لتصيرَ مؤنّثة</p></div>
+    <div class="content"><div class="tail">
+      <div class="tailC" id="tc7">
+        <div class="spools" id="sp7"></div>
+        <div class="dressW" id="dw7"></div>
+        <div class="tw" id="tw7"><span id="ti7"></span><span class="w" id="tww7"></span></div>
+      </div>
+      <div class="tailR"><div class="log"><h4>حلوى مغلّفة:</h4><div id="lg7"></div></div><div class="fb" id="fb7"></div></div>
+    </div></div>
+    <div class="band"><div class="task"><b>اسحبوا:</b>الشّريطَ المناسبَ إلى آخرِ الكلمة.</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble" id="b7">أيُّ شريطٍ يجعلُ الكلمةَ مؤنّثة؟</div></div></div>
+  </div>
+  <template class="notes"><h3>٧. ورشة التغليف</h3><dl>
+   <dt>الهدف</dt><dd>تحويل المذكر إلى مؤنث بزيادة التاء المربوطة.</dd>
+   <dt>التنفيذ</dt><dd>يسحب الطالب شريطًا إلى الكلمة. شريط التاء يصنع المؤنث هنا، والشريطان الآخران يرتدّان.</dd>
+   <dt>الإجابات</dt><dd>لذيذٌ ← لذيذةٌ، صغيرٌ ← صغيرةٌ، حلوٌ ← حلوةٌ، جميلٌ ← جميلةٌ، كبيرٌ ← كبيرةٌ.</dd>
+   <dt>الزمن</dt><dd>٤ دقائق</dd></dl></template>
+</section>
+
+<!-- ٨ الزّفّة -->
+<section class="slide s8">
+  <div class="card"><div class="num">سباق</div>
+    <div class="head"><h2>سباقُ الأكياس</h2><p>أسرعُ إجابةٍ صحيحةٍ تُضيفُ حلوى إلى كيسِ الفريق</p></div>
+    <div class="content"><div class="race">
+      <div class="team a"><h3 class="M">فريقُ الصّقور</h3><div class="sc">الحلوى: <b id="sA">٠</b></div><div class="bt" data-t="A"><button class="m" data-g="M">مذكّر</button><button class="f" data-g="F">مؤنّث</button></div><div class="zf" id="zA"></div></div>
+      <div class="mid8"><span id="i8"></span><span class="w" id="w8"></span><div class="fb" id="fb8"></div><button class="btn lt" id="nx8">الكلمةُ التّالية</button><div style="font-size:22px;font-weight:800;color:var(--ink2)" id="c8"></div></div>
+      <div class="team b"><h3 class="F">فريقُ اللّؤلؤ</h3><div class="sc">الحلوى: <b id="sB">٠</b></div><div class="bt" data-t="B"><button class="m" data-g="M">مذكّر</button><button class="f" data-g="F">مؤنّث</button></div><div class="zf" id="zB"></div></div>
+    </div></div>
+    <div class="band"><div class="task"><b>القانون:</b>الإجابةُ الخاطئةُ تُعطي الفرصةَ للفريقِ الآخر.</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble" id="b8">بدأ السّباق! أيُّ فريقٍ يملأُ كيسَه أوّلًا؟</div></div></div>
+  </div>
+  <template class="notes"><h3>٨. سباق الأكياس</h3><dl>
+   <dt>التنفيذ</dt><dd>فريقان أمام السبورة. أول إجابة صحيحة تضيف حلوى، والخطأ يُقفل أزرار الفريق في هذه الكلمة. اطلبي من الفائز ذكر السبب: العلامة أو «هذا/هذه».</dd>
+   <dt>الكلمات</dt><dd>تفّاحةٌ، كوبٌ، كأسٌ، حلوى، قلمٌ، كمّثرى، حمراءُ، كتابٌ، قِدرٌ، كرةٌ.</dd>
+   <dt>الزمن</dt><dd>٥ دقائق</dd></dl></template>
+</section>
+
+<!-- ٩ الختام -->
+<section class="slide s9">
+  <div class="card"><div class="num">ختام</div>
+    <div class="head"><h2>عُدْنا بأكياسٍ ممتلئة</h2><p>كلُّ حلوى في كيسِها… شكرًا يا صغار</p></div>
+    <div class="content"><div class="end">
+      <div class="recap">
+        <div><span class="ic" style="background:#C2306A">ـة</span>التّاءُ المربوطة. <span class="ex">تُفّاحَةٌ</span></div>
+        <div><span class="ic" style="background:#C2306A">ـى</span>الألفُ المقصورة. <span class="ex">حَلْوى</span></div>
+        <div><span class="ic" style="background:#C2306A">ـاء</span>الألفُ الممدودة. <span class="ex">حَمْراءُ</span></div>
+        <div><span class="ic" style="background:var(--M);font-family:var(--ui);font-size:22px">هذا/هذه</span>اختبارُ المؤنّثِ بلا علامة. <span class="ex">هذه كَأْسٌ</span></div>
+      </div>
+      <div class="photo"><div class="ppl2" id="ph9"></div><h4>شارةُ نجمِ القرنقشوه</h4><input id="starName" placeholder="اكتبِ اسمَ النّجم" aria-label="اسم النجم"><p>يعرفُ المذكّرَ والمؤنّثَ… بالشّريطِ وبالفانوس!</p></div>
+    </div></div>
+    <div class="band"><div class="task"><b>في دفترك:</b>اكتبْ ثلاثَ كلماتٍ مؤنّثةٍ لكلِّ علامة، وكلمتينِ مؤنّثتينِ بلا علامة.</div>
+      <div class="guide"><div class="gH" data-seif></div><div class="bubble">تصبحون على خير… ونلتقي في القرنقشوه القادم!</div></div></div>
+  </div>
+  <template class="notes"><h3>٩. الختام</h3><dl>
+   <dt>التنفيذ</dt><dd>يقرأ الطلاب الملخص، ثم اكتبي اسم النجم على الشارة.</dd>
+   <dt>ربط بالبيئة</dt><dd>القرنقشوه عادة عُمانية في ليلة منتصف رمضان، يطوف فيها الأطفال بيوت الحارة ويجمعون الحلوى. وحارة العقر في نزوى من أقدم الحارات العُمانية.</dd>
+   <dt>الزمن</dt><dd>دقيقتان</dd></dl></template>
+</section>
+
+<canvas id="confetti" width="1600" height="900"></canvas>
+<aside id="notes"><button class="btn lt" id="closeNotes" style="float:left;font-size:18px;padding:4px 14px">إغلاق</button><div id="notesBody"></div></aside>
+<div id="nav2"><button id="prev"><i data-ui="prev"></i>السّابق</button><span id="counter">١ / ٩</span><button id="next" class="main">التّالي<i data-ui="next"></i></button></div>
+<div id="credit">إعداد: أ. عائشة بنت عبدالله البروانية</div>
+</div>
+<script>
+/* ===== الرّسم: كلّ الرّسوم مرسومة يدويًّا بلا رموز تعبيريّة ===== */
+const OL='#4A2E1C';
+/* —— الأشخاص —— */
+function person(kind,mood){mood=mood||'happy';
+ const P={haj:{skin:'#C68B5E',cloth:'#FBFAF2',shade:'#E4DFCF',adult:1,hat:'kumma',beard:'grey'},
+  man:{skin:'#B47A4D',cloth:'#EFE3C8',shade:'#D9C8A2',adult:1,hat:'massar',beard:'black'},
+  boy:{skin:'#C99466',cloth:'#FFFFFF',shade:'#E6E4DC',adult:0,hat:'kummaB'},
+  girl:{skin:'#D6A57C',cloth:'#F28C6B',shade:'#D9694C',adult:0,hat:'hijab'},
+  granny:{skin:'#BE875C',cloth:'#5A3C7A',shade:'#442C5E',adult:1,hat:'shawl'}}[kind];
+ const A=P.adult,cx=100,cy=A?84:118,r=A?33:34,top=A?128:160,s=[];
+ s.push(`<ellipse cx="100" cy="294" rx="${A?62:48}" ry="7" fill="#000" opacity=".14"/>`);
+ /* الجسم */
+ const bw=A?40:32,bb=A?60:46;
+ s.push(`<path d="M${100-bw} ${top+6} Q100 ${top-10} ${100+bw} ${top+6} L${100+bb} 290 Q100 296 ${100-bb} 290Z" fill="${P.cloth}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`);
+ s.push(`<path d="M${100+bw-14} ${top+2} Q${100+bw} ${top+6} ${100+bw} ${top+6} L${100+bb} 290 Q${100+bb-16} 293 ${100+bb-26} 293Z" fill="${P.shade}" opacity=".85"/>`);
+ if(kind==='haj'||kind==='boy'||kind==='man'){s.push(`<path d="M100 ${top} V${top+48}" stroke="#B9934A" stroke-width="3"/><path d="M95 ${top+48} h10 l-2 16 h-6z" fill="#C9A35A" stroke="${OL}" stroke-width="2"/>`)}
+ if(kind==='girl'){s.push(`<path d="M${100-bb+6} 262 H${100+bb-6}" stroke="#F2C24D" stroke-width="8"/><path d="M${100-bb+8} 274 H${100+bb-8}" stroke="#2F8F86" stroke-width="5" stroke-dasharray="6 6"/>`)}
+ if(kind==='granny'){s.push(`<path d="M${100-bb+4} 270 H${100+bb-4}" stroke="#E5484D" stroke-width="7"/><path d="M${100-bb+4} 280 H${100+bb-4}" stroke="#F2B33D" stroke-width="4" stroke-dasharray="4 5"/>`)}
+ /* الذّراعان */
+ const ay=top+18,hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="${A?11:9}" fill="${P.skin}" stroke="${OL}" stroke-width="3.5"/>`;
+ const arm=(d)=>`<path d="${d}" fill="none" stroke="${OL}" stroke-width="${A?26:22}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${P.cloth}" stroke-width="${A?18:14}" stroke-linecap="round"/>`;
+ if(mood==='wave'){s.push(arm(`M${100-bw+6} ${ay} Q${100-bw-20} ${ay+40} ${100-bw-8} ${ay+76}`)+hand(100-bw-8,ay+80));s.push(arm(`M${100+bw-6} ${ay} Q${100+bw+30} ${ay-10} ${100+bw+34} ${ay-46}`)+hand(100+bw+34,ay-52))}
+ else{s.push(arm(`M${100-bw+6} ${ay} Q${100-bw-18} ${ay+44} ${100-bw-4} ${ay+80}`)+hand(100-bw-4,ay+84));s.push(arm(`M${100+bw-6} ${ay} Q${100+bw+18} ${ay+44} ${100+bw+4} ${ay+80}`)+hand(100+bw+4,ay+84))}
+ /* الرّقبة والرّأس */
+ s.push(`<rect x="${cx-11}" y="${cy+r-12}" width="22" height="20" fill="${P.skin}" stroke="${OL}" stroke-width="3"/>`);
+ if(P.hat==='hijab'||P.hat==='shawl'){const c=P.hat==='hijab'?'#2F8F86':'#2A2230',e=P.hat==='hijab'?'#F2C24D':'#E5484D';
+  s.push(`<path d="M${cx-r-14} ${cy+r+30} Q${cx-r-18} ${cy-r-14} ${cx} ${cy-r-16} Q${cx+r+18} ${cy-r-14} ${cx+r+14} ${cy+r+30} Q${cx} ${cy+r+46} ${cx-r-14} ${cy+r+30}Z" fill="${c}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`);
+  s.push(`<path d="M${cx-r-12} ${cy+r+26} Q${cx} ${cy+r+42} ${cx+r+12} ${cy+r+26}" fill="none" stroke="${e}" stroke-width="5"/>`);
+  s.push(`<ellipse cx="${cx}" cy="${cy+3}" rx="${r-7}" ry="${r-2}" fill="${P.skin}" stroke="${OL}" stroke-width="3.5"/>`);
+  s.push(`<path d="M${cx-r+6} ${cy-8} Q${cx} ${cy-r-10} ${cx+r-6} ${cy-8}" fill="none" stroke="${c}" stroke-width="9"/>`)}
+ else{s.push(`<circle cx="${cx-r+2}" cy="${cy+4}" r="7" fill="${P.skin}" stroke="${OL}" stroke-width="3"/><circle cx="${cx+r-2}" cy="${cy+4}" r="7" fill="${P.skin}" stroke="${OL}" stroke-width="3"/>`);
+  s.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${P.skin}" stroke="${OL}" stroke-width="4"/>`)}
+ /* اللّحية */
+ if(P.beard){const bc=P.beard==='grey'?'#E6E3DC':'#3A2A22';
+  s.push(`<path d="M${cx-r+2} ${cy+2} Q${cx-r+2} ${cy+r+16} ${cx} ${cy+r+20} Q${cx+r-2} ${cy+r+16} ${cx+r-2} ${cy+2} Q${cx+20} ${cy+24} ${cx} ${cy+22} Q${cx-20} ${cy+24} ${cx-r+2} ${cy+2}Z" fill="${bc}" stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"/>`);
+  s.push(`<path d="M${cx-14} ${cy+16} Q${cx} ${cy+10} ${cx+14} ${cy+16} Q${cx} ${cy+22} ${cx-14} ${cy+16}Z" fill="${bc}" stroke="${OL}" stroke-width="3"/>`)}
+ /* الوجه */
+ const ey=cy+(P.hat==='hijab'||P.hat==='shawl'?2:0),ex=12;
+ if(mood==='angry'){s.push(`<path d="M${cx-ex-9} ${ey-14} L${cx-ex+7} ${ey-8} M${cx+ex+9} ${ey-14} L${cx+ex-7} ${ey-8}" stroke="${P.beard==='grey'||kind==='granny'?'#8D8A84':'#2B1E18'}" stroke-width="4.5" stroke-linecap="round"/>`)}
+ else{s.push(`<path d="M${cx-ex-8} ${ey-12} Q${cx-ex} ${ey-17} ${cx-ex+8} ${ey-12} M${cx+ex-8} ${ey-12} Q${cx+ex} ${ey-17} ${cx+ex+8} ${ey-12}" fill="none" stroke="${P.beard==='grey'||kind==='granny'?'#9A968E':'#2B1E18'}" stroke-width="4.5" stroke-linecap="round"/>`)}
+ s.push(`<ellipse cx="${cx-ex}" cy="${ey}" rx="4.6" ry="6" fill="#2B1E18"/><ellipse cx="${cx+ex}" cy="${ey}" rx="4.6" ry="6" fill="#2B1E18"/><circle cx="${cx-ex+1.6}" cy="${ey-2.2}" r="1.7" fill="#fff"/><circle cx="${cx+ex+1.6}" cy="${ey-2.2}" r="1.7" fill="#fff"/>`);
+ if(kind==='granny'){s.push(`<path d="M${cx-ex-10} ${ey+6} q4 3 8 0 M${cx+ex+2} ${ey+6} q4 3 8 0" stroke="${OL}" stroke-width="1.6" fill="none" opacity=".6"/>`)}
+ s.push(`<ellipse cx="${cx-ex-6}" cy="${ey+11}" rx="6.5" ry="4" fill="#E98C77" opacity=".45"/><ellipse cx="${cx+ex+6}" cy="${ey+11}" rx="6.5" ry="4" fill="#E98C77" opacity=".45"/>`);
+ s.push(`<path d="M${cx-2} ${ey+4} q3 6 0 9" fill="none" stroke="${OL}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`);
+ const my=ey+(P.beard?22:18);
+ if(mood==='angry')s.push(`<path d="M${cx-8} ${my+3} Q${cx} ${my-4} ${cx+8} ${my+3}" fill="none" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/>`);
+ else s.push(`<path d="M${cx-9} ${my-2} Q${cx} ${my+9} ${cx+9} ${my-2}Z" fill="#8E2E2A" stroke="${OL}" stroke-width="2.8" stroke-linejoin="round"/><path d="M${cx-4} ${my+3} q4 2 8 0" stroke="#E9787A" stroke-width="2.5" fill="none"/>`);
+ /* غطاء الرّأس */
+ if(P.hat==='kumma'||P.hat==='kummaB'){const kc=P.hat==='kumma'?'#FFFFFF':'#F5EBD3',h=r+12;
+  s.push(`<path d="M${cx-r-2} ${cy-6} Q${cx-r-2} ${cy-h-4} ${cx} ${cy-h-6} Q${cx+r+2} ${cy-h-4} ${cx+r+2} ${cy-6} Q${cx} ${cy-14} ${cx-r-2} ${cy-6}Z" fill="${kc}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`);
+  s.push(`<path d="M${cx-r+2} ${cy-12} Q${cx} ${cy-20} ${cx+r-2} ${cy-12}" fill="none" stroke="#2F6FE0" stroke-width="3.5" stroke-dasharray="5 3"/>`);
+  s.push(`<path d="M${cx-r+6} ${cy-22} Q${cx} ${cy-30} ${cx+r-6} ${cy-22}" fill="none" stroke="#E5484D" stroke-width="3.5" stroke-dasharray="3 4"/>`);
+  s.push(`<path d="M${cx-r+12} ${cy-32} Q${cx} ${cy-40} ${cx+r-12} ${cy-32}" fill="none" stroke="#2E9D6A" stroke-width="3" stroke-dasharray="2 4"/>`);
+  for(let i=-2;i<=2;i++)s.push(`<circle cx="${cx+i*11}" cy="${cy-h+6+Math.abs(i)*3}" r="2.6" fill="#F2B33D"/>`)}
+ if(P.hat==='massar'){s.push(`<path d="M${cx-r-6} ${cy-6} Q${cx-r-8} ${cy-r-14} ${cx} ${cy-r-16} Q${cx+r+8} ${cy-r-14} ${cx+r+6} ${cy-6} Q${cx} ${cy-16} ${cx-r-6} ${cy-6}Z" fill="#B23A48" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`);
+  s.push(`<path d="M${cx-r} ${cy-14} Q${cx} ${cy-30} ${cx+r} ${cy-20} M${cx-r+4} ${cy-28} Q${cx} ${cy-42} ${cx+r-2} ${cy-32}" fill="none" stroke="#F2B33D" stroke-width="3"/><path d="M${cx-r+10} ${cy-38} Q${cx} ${cy-48} ${cx+r-10} ${cy-40}" fill="none" stroke="#2F6FE0" stroke-width="3"/>`)}
+ if(kind==='man'){s.push(`<path d='M84 ${top+50} H116' stroke='#8A5A33' stroke-width='7'/><path d='M100 ${top+48} q16 6 16 26 q0 16 -14 22 q8 -14 -2 -26 q-6 -8 -6 -18Z' fill='#D9DEE6' stroke='${OL}' stroke-width='3' stroke-linejoin='round'/><circle cx='100' cy='${top+48}' r='6' fill='#E7B84A' stroke='${OL}' stroke-width='2.5'/>`)}
+ return `<svg viewBox="0 0 200 300" class="person">${s.join('')}</svg>`;
+}
+/* —— المغناطيس الصّغير (قطب) —— */
+const magnet=c=>`<svg viewBox="0 0 40 40"><path d="M7 5 V20 a13 13 0 0 0 26 0 V5 h-9 V20 a4 4 0 0 1 -8 0 V5 Z" fill="${c}" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/><rect x="7" y="5" width="9" height="7" fill="#E7ECF2" stroke="${OL}" stroke-width="2.2"/><rect x="24" y="5" width="9" height="7" fill="#E7ECF2" stroke="${OL}" stroke-width="2.2"/></svg>`;
+/* —— أيقونات الواجهة —— */
+const UI={
+ sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#F2B33D"/><g stroke="#F2B33D" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></svg>',
+ sound:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2B2A3A"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#2B2A3A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+ mute:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2B2A3A"/><path d="M16 9l6 6M22 9l-6 6" stroke="#E23B3B" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ full:'<svg viewBox="0 0 24 24" fill="none" stroke="#2B2A3A" stroke-width="2.4" stroke-linecap="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>',
+ notes:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="19" rx="3" fill="#F6E7C8" stroke="#2B2A3A" stroke-width="2"/><rect x="8" y="1.5" width="8" height="4" rx="1.5" fill="#8A5A33"/><path d="M8 10h8M8 14h8M8 18h5" stroke="#2B2A3A" stroke-width="2" stroke-linecap="round"/></svg>',
+ key:'<svg viewBox="0 0 40 40"><circle cx="13" cy="20" r="8" fill="none" stroke="#5E3A1E" stroke-width="5"/><path d="M21 20h15M30 20v6M35 20v5" stroke="#5E3A1E" stroke-width="5" stroke-linecap="round"/></svg>',
+ flip:'<svg viewBox="0 0 40 40" fill="none" stroke="#2B2A3A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16a12 12 0 0 1 22-5M32 24a12 12 0 0 1-22 5"/><path d="M30 4v7h-7M10 36v-7h7"/></svg>',
+ bill:'<svg viewBox="0 0 40 40"><path d="M8 4h24v32l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#fff" stroke="#2B2A3A" stroke-width="2.8" stroke-linejoin="round"/><path d="M13 12h14M13 18h14M13 24h9" stroke="#2B2A3A" stroke-width="2.6" stroke-linecap="round"/></svg>',
+ card:'<svg viewBox="0 0 40 40"><rect x="9" y="4" width="22" height="32" rx="4" fill="#8A5A33" stroke="#2B2A3A" stroke-width="2.8" transform="rotate(-12 20 20)"/><rect x="11" y="6" width="22" height="32" rx="4" fill="#fff" stroke="#2B2A3A" stroke-width="2.8" transform="rotate(8 20 20)"/></svg>',
+ eye:'<svg viewBox="0 0 40 40"><path d="M3 20q17-18 34 0q-17 18-34 0z" fill="#fff" stroke="#2B2A3A" stroke-width="3"/><circle cx="20" cy="20" r="6.5" fill="#2F6FE0"/><circle cx="20" cy="20" r="3" fill="#2B2A3A"/></svg>',
+ check:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#2EAD65"/><path d="M11 21l6 6 12-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ next:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ prev:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ burst:'<svg viewBox="0 0 100 100"><path d="M50 4l9 24 24-12-10 24 25 8-25 8 12 24-24-10-11 26-9-26-24 12 10-24-25-8 25-8-12-24 24 12z" fill="#FFD24A" stroke="#E23B3B" stroke-width="4" stroke-linejoin="round"/></svg>',
+ star:'<svg viewBox="0 0 100 100"><path d="M50 6l13 28 30 3-23 20 7 30-27-16-27 16 7-30-23-20 30-3z" fill="#FFC83D" stroke="#B9851C" stroke-width="5" stroke-linejoin="round"/></svg>',
+ bulb:'<svg viewBox="0 0 40 40"><path d="M20 4a11 11 0 0 0-6 20v5h12v-5a11 11 0 0 0-6-20z" fill="#FFD24A" stroke="#2B2A3A" stroke-width="2.6"/><path d="M15 33h10M16 37h8" stroke="#2B2A3A" stroke-width="2.6" stroke-linecap="round"/></svg>'};
+/* —— رموز الخلاصة —— */
+const RC={
+ shadow:'<svg viewBox="0 0 80 50"><circle cx="26" cy="16" r="9" fill="#fff"/><path d="M14 46q0-20 12-20t12 20z" fill="#fff"/><g opacity=".45"><circle cx="54" cy="16" r="9" fill="#fff"/><path d="M42 46q0-20 12-20t12 20z" fill="#fff"/></g></svg>',
+ magnet:'<svg viewBox="0 0 80 50"><g transform="translate(20 4) scale(1.05)">'+'<path d="M7 5 V20 a13 13 0 0 0 26 0 V5 h-9 V20 a4 4 0 0 1 -8 0 V5 Z" fill="#fff"/><rect x="7" y="5" width="9" height="7" fill="#FFD0D0"/><rect x="24" y="5" width="9" height="7" fill="#FFD0D0"/></g></svg>',
+ wagon:'<svg viewBox="0 0 80 50"><rect x="10" y="10" width="60" height="26" rx="5" fill="#fff"/><path d="M22 10v26M34 10v26M46 10v26M58 10v26" stroke="#8A5A33" stroke-width="2"/><circle cx="24" cy="40" r="6" fill="#FFE7B0"/><circle cx="56" cy="40" r="6" fill="#FFE7B0"/></svg>',
+ glasses:'<svg viewBox="0 0 80 50"><circle cx="24" cy="25" r="13" fill="#9EDBFF" stroke="#fff" stroke-width="4"/><circle cx="56" cy="25" r="13" fill="#9EDBFF" stroke="#fff" stroke-width="4"/><path d="M37 23q3-4 6 0" stroke="#fff" stroke-width="4" fill="none"/></svg>'};
+/* —— الأشياء —— */
+const IC={
+ qalam:`<g transform="rotate(32 50 50)"><rect x="42" y="8" width="16" height="64" rx="3" fill="#F2B33D" stroke="${OL}" stroke-width="4"/><rect x="42" y="8" width="5" height="64" fill="#FFD77A"/><rect x="42" y="8" width="16" height="10" rx="3" fill="#E98AA0" stroke="${OL}" stroke-width="4"/><path d="M42 72 L50 90 L58 72Z" fill="#F7D9A8" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M47 83 L50 90 L53 83Z" fill="${OL}"/></g>`,
+ kitab:`<path d="M12 26 Q31 16 50 27 Q69 16 88 26 V80 Q69 71 50 82 Q31 71 12 80Z" fill="#fff" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M12 80 Q31 71 50 82 Q69 71 88 80 V86 Q69 77 50 88 Q31 77 12 86Z" fill="#2F6FE0" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M50 27V82" stroke="${OL}" stroke-width="4"/><path d="M20 38q10-4 22 0M20 48q10-4 22 0M20 58q8-3 16 0M58 38q10-4 22 0M58 48q10-4 22 0M58 58q8-3 16 0" stroke="#9AA8C2" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ jamal:`<path d="M16 54 Q18 36 32 38 Q38 20 50 34 Q60 22 68 40 L74 26 Q80 18 88 24 Q92 30 86 34 L82 50 Q78 62 68 62 L68 86 M30 62 L28 86 M40 64 L40 86 M60 62 L60 86" fill="#D9A15C" stroke="${OL}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 56 Q20 64 30 64 L66 64" fill="#D9A15C" stroke="${OL}" stroke-width="4"/><path d="M36 44 Q50 36 62 46" stroke="#B5651D" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="84" cy="27" r="2.4" fill="${OL}"/>`,
+ bayt:`<rect x="20" y="40" width="60" height="46" fill="#F3D9A4" stroke="${OL}" stroke-width="4"/><path d="M14 44 L50 16 L86 44Z" fill="#C9703F" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M20 40h60" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><path d="M42 86 V64 Q50 54 58 64 V86Z" fill="#8A5A33" stroke="${OL}" stroke-width="4"/><rect x="26" y="52" width="10" height="12" fill="#5DA9E9" stroke="${OL}" stroke-width="3"/><rect x="64" y="52" width="10" height="12" fill="#5DA9E9" stroke="${OL}" stroke-width="3"/>`,
+ qitar:`<rect x="10" y="30" width="62" height="40" rx="8" fill="#2F6FE0" stroke="${OL}" stroke-width="4"/><rect x="10" y="30" width="62" height="10" rx="6" fill="#5B8FF0"/><rect x="18" y="40" width="17" height="14" rx="3" fill="#E9F4FF" stroke="${OL}" stroke-width="3"/><rect x="42" y="40" width="17" height="14" rx="3" fill="#E9F4FF" stroke="${OL}" stroke-width="3"/><path d="M72 40 h10 q6 0 6 8 v22 h-16" fill="#F2B33D" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><rect x="74" y="20" width="9" height="20" fill="#5E3A1E" stroke="${OL}" stroke-width="3"/><circle cx="26" cy="76" r="9" fill="#3A3A48" stroke="${OL}" stroke-width="3"/><circle cx="58" cy="76" r="9" fill="#3A3A48" stroke="${OL}" stroke-width="3"/><circle cx="26" cy="76" r="3" fill="#C9CED6"/><circle cx="58" cy="76" r="3" fill="#C9CED6"/>`,
+ yawm:`<rect x="14" y="18" width="72" height="68" rx="10" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M14 28 q0-10 10-10 h52 q10 0 10 10 v8 H14Z" fill="#E5484D" stroke="${OL}" stroke-width="4"/><path d="M32 10v14M68 10v14" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="62" r="13" fill="#F2B33D" stroke="#D08A12" stroke-width="3"/><g stroke="#F2B33D" stroke-width="4" stroke-linecap="round"><path d="M50 42v4M50 78v4M30 62h4M66 62h4"/></g>`,
+ samaka:`<path d="M12 50 Q38 20 70 50 Q38 80 12 50Z" fill="#4FB3D9" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M14 50 Q38 66 68 50 Q38 78 14 50Z" fill="#2E8FB8"/><path d="M70 50 L90 32 Q86 50 90 68Z" fill="#F28C6B" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M40 30 Q48 20 56 32" fill="#F28C6B" stroke="${OL}" stroke-width="3.5"/><circle cx="28" cy="46" r="5" fill="#fff" stroke="${OL}" stroke-width="2.5"/><circle cx="29" cy="46" r="2.4" fill="${OL}"/><path d="M44 44q4 6 0 12M54 44q4 6 0 12" stroke="#BFE6F5" stroke-width="2.5" fill="none"/>`,
+ nakhla:`<path d="M50 90 Q44 62 50 36" stroke="#8A5A33" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M50 90 Q44 62 50 36" stroke="#5E3A1E" stroke-width="10" fill="none" stroke-dasharray="3 7"/><g fill="#3E9E62" stroke="#24683F" stroke-width="3" stroke-linejoin="round"><path d="M50 36 Q28 18 8 32 Q30 26 50 36Z"/><path d="M50 36 Q72 16 92 30 Q70 24 50 36Z"/><path d="M50 36 Q38 8 18 10 Q38 18 50 36Z"/><path d="M50 36 Q62 6 84 10 Q62 18 50 36Z"/><path d="M50 36 Q50 10 50 4 Q54 20 50 36Z"/></g><circle cx="44" cy="42" r="5" fill="#B5651D" stroke="${OL}" stroke-width="2"/><circle cx="55" cy="42" r="5" fill="#B5651D" stroke="${OL}" stroke-width="2"/><circle cx="50" cy="48" r="5" fill="#B5651D" stroke="${OL}" stroke-width="2"/>`,
+ tamra:`<ellipse cx="50" cy="54" rx="22" ry="32" fill="#8A3F1C" stroke="${OL}" stroke-width="4"/><path d="M40 34 q-6 20 0 42" stroke="#B9653A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M46 24 q6-8 14-6" stroke="#5E3A1E" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 44q4 6 2 14" stroke="#6E2F14" stroke-width="3" fill="none"/>`,
+ safina:`<path d="M48 12 V66" stroke="${OL}" stroke-width="5"/><path d="M52 14 Q84 38 84 62 H52Z" fill="#FFFDF4" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M46 22 Q24 42 22 62 H46Z" fill="#F6E7C8" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M8 64 H92 L80 86 H22Z" fill="#A86A3A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M14 72H86" stroke="#7A4A26" stroke-width="3"/><path d="M4 92q8-5 16 0t16 0 16 0 16 0 16 0 16 0" stroke="#4FB3D9" stroke-width="4" fill="none"/><path d="M48 12 l10 4 -10 4" fill="#E5484D"/>`,
+ dalla:`<path d="M32 86 H70 Q78 60 64 46 L66 28 Q50 20 36 28 L38 46 Q26 60 32 86Z" fill="#E7B84A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M36 30 Q50 36 66 30" stroke="#C48E22" stroke-width="3" fill="none"/><path d="M34 70 H70" stroke="#C48E22" stroke-width="4"/><path d="M38 46 Q20 40 10 20 L16 18 Q24 34 40 38" fill="#E7B84A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M66 38 Q88 42 80 66" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 22 Q51 8 58 22Z" fill="#E7B84A" stroke="${OL}" stroke-width="3.5"/><circle cx="51" cy="10" r="4" fill="#E7B84A" stroke="${OL}" stroke-width="3"/><path d="M44 50 q-4 14 2 26" stroke="#FFE38A" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ shajara:`<path d="M44 92 L46 56 H54 L56 92Z" fill="#8A5A33" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M50 8 Q76 8 80 30 Q94 40 84 58 Q78 72 60 66 Q50 74 40 66 Q20 72 14 56 Q6 40 20 30 Q24 8 50 8Z" fill="#5FB36A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M30 30 Q36 22 46 24" stroke="#8FD69A" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="36" cy="44" r="5" fill="#E5484D" stroke="${OL}" stroke-width="2"/><circle cx="62" cy="36" r="5" fill="#E5484D" stroke="${OL}" stroke-width="2"/><circle cx="58" cy="56" r="5" fill="#E5484D" stroke="${OL}" stroke-width="2"/>`,
+ warda:`<path d="M50 52 Q46 72 50 92" stroke="#3E8E5E" stroke-width="5" fill="none"/><path d="M50 74 Q64 62 74 70 Q62 82 50 78Z" fill="#5FB36A" stroke="${OL}" stroke-width="3"/><path d="M50 66 Q36 58 28 66 Q38 76 50 70Z" fill="#5FB36A" stroke="${OL}" stroke-width="3"/><path d="M50 14 Q66 14 70 30 Q72 48 50 54 Q28 48 30 30 Q34 14 50 14Z" fill="#E5487D" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M38 28 Q50 18 62 28 Q56 40 50 34 Q44 40 38 28Z" fill="#F7A1C0" stroke="#B8305E" stroke-width="2.5"/><path d="M42 44 Q50 50 58 44" stroke="#B8305E" stroke-width="2.5" fill="none"/>`};
+const svg=(k,c)=>`<svg class="${c||'ico'}" viewBox="0 0 100 100">${IC[k]}</svg>`;
+/* —— المشهد: سقف السّوق الخشبيّ والدّكاكين —— */
+function souqSVG(){const s=[];
+ s.push('<defs><linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E9C9"/><stop offset="1" stop-color="#E9CF9C"/></linearGradient><radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE6A6" stop-opacity=".9"/><stop offset="1" stop-color="#FFE6A6" stop-opacity="0"/></radialGradient></defs>');
+ s.push('<rect width="1600" height="900" fill="url(#gWall)"/>');
+ /* أحجار الجدار */
+ for(let y=120;y<820;y+=46)for(let x=(y/46%2)*60;x<1600;x+=120)s.push(`<rect x="${x+3}" y="${y+3}" width="114" height="40" rx="8" fill="#EED7A9" opacity=".55"/>`);
+ /* السّقف الخشبيّ المخرّم */
+ s.push('<rect width="1600" height="118" fill="#7A4A26"/>');
+ for(let x=-40;x<1640;x+=80)s.push(`<path d="M${x} 0 L${x+40} 60 L${x+80} 0 M${x} 118 L${x+40} 60 L${x+80} 118" stroke="#A8743F" stroke-width="7" fill="none"/>`);
+ s.push('<rect y="0" width="1600" height="14" fill="#5E3A1E"/><rect y="104" width="1600" height="16" fill="#5E3A1E"/><rect y="118" width="1600" height="8" fill="#3A2414" opacity=".35"/>');
+ for(let x=60;x<1600;x+=160){s.push(`<ellipse cx="${x}" cy="60" rx="6" ry="8" fill="#FFE9A6" opacity=".7"/>`)}
+ /* الدّكاكين الجانبيّة */
+ const shop=(x,w,c1,c2)=>{s.push(`<path d="M${x} 900 V${330} Q${x} ${220} ${x+w/2} ${200} Q${x+w} ${220} ${x+w} ${330} V900Z" fill="#5E3A1E"/>`);
+  s.push(`<path d="M${x+14} 900 V${336} Q${x+14} ${236} ${x+w/2} ${218} Q${x+w-14} ${236} ${x+w-14} ${336} V900Z" fill="#3A2414"/>`);
+  s.push(`<rect x="${x+24}" y="300" width="${w-48}" height="150" fill="${c1}"/><path d="M${x+24} 330h${w-48}M${x+24} 360h${w-48}M${x+24} 390h${w-48}M${x+24} 420h${w-48}" stroke="${c2}" stroke-width="8" stroke-dasharray="14 8"/>`);
+  for(let i=0;i<3;i++){const lx=x+44+i*(w-88)/2;s.push(`<path d="M${lx} 236 V262" stroke="#C9A35A" stroke-width="3"/><path d="M${lx-14} 262 h28 l-6 34 h-16z" fill="#E7B84A" stroke="${OL}" stroke-width="3"/><circle cx="${lx}" cy="282" r="22" fill="url(#gGlow)"/>`)}
+  s.push(`<rect x="${x+24}" y="520" width="${w-48}" height="14" fill="#8A5A33"/>`);
+  for(let i=0;i<3;i++)s.push(`<g transform="translate(${x+30+i*(w-60)/3} 470) scale(.5)">${IC[['dalla','tamra','warda'][i]]}</g>`)};
+ shop(-90,260,'#B23A48','#F2B33D');shop(1430,260,'#2F4FA8','#F2C24D');
+ s.push('<rect y="822" width="1600" height="78" fill="#B68A55"/>');
+ for(let x=0;x<1600;x+=120)s.push(`<rect x="${x}" y="822" width="118" height="78" fill="${x/120%2?'#A97C49':'#BC9260'}"/>`);
+ return `<svg class="souq" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${s.join('')}</svg>`}
+/* —— السّفينة والرّافعة —— */
+function dhow(c){return `<svg viewBox="0 0 300 170" class="dhow"><path d="M150 10 V112" stroke="${OL}" stroke-width="6"/><path d="M156 14 Q236 54 238 108 H156Z" fill="#FFFDF4" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M150 10 l22 8 -22 8" fill="${c}"/><g class="cargo"></g><path d="M20 110 H282 L254 150 Q150 160 44 150Z" fill="#A86A3A" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M34 124 H268" stroke="#7A4A26" stroke-width="4"/><path d="M36 136 H262" stroke="${c}" stroke-width="5" stroke-dasharray="10 8"/><path d="M0 160q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" stroke="#4FB3D9" stroke-width="6" fill="none"/></svg>`}
+const crane=`<svg viewBox="0 0 300 150" class="crane"><path d="M30 150 V20 H270" stroke="#F2B33D" stroke-width="12" fill="none" stroke-linejoin="round"/><path d="M30 20 L70 60 M30 60 H70 L30 100 M30 100 L70 140" stroke="#D08A12" stroke-width="5" fill="none"/><path d="M30 20 V4 L100 20" stroke="${OL}" stroke-width="4" fill="none"/><g class="hookG"><path d="M220 20 V70" stroke="${OL}" stroke-width="3"/><path d="M212 70 h16 v10 q0 10 -8 10 q-8 0 -8 -8" fill="none" stroke="${OL}" stroke-width="4"/><rect x="200" y="88" width="40" height="34" rx="4" fill="#C99B5E" stroke="${OL}" stroke-width="4"/><path d="M200 105 h40 M220 88 v34" stroke="#8A5A33" stroke-width="3"/></g></svg>`;
+/* —— الوقوف والجلوس —— */
+const STAND=`<svg viewBox="0 0 60 80"><circle cx="30" cy="12" r="9" fill="#fff"/><path d="M30 22 V50 M30 50 L22 76 M30 50 L38 76 M30 28 L14 44 M30 28 L46 44" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`;
+const SIT=`<svg viewBox="0 0 60 80"><circle cx="24" cy="14" r="9" fill="#fff"/><path d="M24 24 V50 H44 V74 M24 30 L40 42" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 54 H50 M18 54 V78 M46 54 V78" stroke="#FFE7B0" stroke-width="5" stroke-linecap="round"/></svg>`;
+/* —— القطّ زعفران —— */
+const CAT=`<svg viewBox="0 0 160 150" class="cat"><ellipse cx="80" cy="144" rx="52" ry="5" fill="#000" opacity=".15"/><path d="M128 120 Q160 110 150 80 Q146 70 138 76 Q146 96 122 108" fill="#F2A541" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M40 140 Q30 96 56 78 L104 78 Q130 96 120 140Z" fill="#F2A541" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M62 96 q8 6 0 12 M98 96 q-8 6 0 12 M74 120 q6 4 12 0" stroke="#D07A1E" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M58 140 v-14 M102 140 v-14" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="56" r="34" fill="#F2A541" stroke="${OL}" stroke-width="4"/><path d="M50 40 L46 10 L72 28Z M110 40 L114 10 L88 28Z" fill="#F2A541" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M52 34 L50 18 L64 28Z M108 34 L110 18 L96 28Z" fill="#F7B6A6"/><path d="M60 30 q6 -6 12 0 M88 30 q6 -6 12 0" stroke="#D07A1E" stroke-width="3.5" fill="none"/><ellipse cx="68" cy="54" rx="5" ry="7" fill="${OL}"/><ellipse cx="92" cy="54" rx="5" ry="7" fill="${OL}"/><circle cx="70" cy="51" r="2" fill="#fff"/><circle cx="94" cy="51" r="2" fill="#fff"/><path d="M76 64 l4 4 4 -4Z" fill="#E86A7A"/><path d="M80 68 q-6 8 -12 4 M80 68 q6 8 12 4" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 62 h-18 M50 68 h-16 M110 62 h18 M110 68 h16" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+/* —— القبّعة الحمراء (التّاء) —— */
+const HAT=`<svg viewBox="0 0 120 90" class="hatSvg"><ellipse cx="60" cy="78" rx="56" ry="10" fill="#B42F35" stroke="${OL}" stroke-width="4"/><path d="M26 76 V28 Q26 10 60 10 Q94 10 94 28 V76Z" fill="#E5484D" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><rect x="26" y="56" width="68" height="12" fill="#F2B33D" stroke="${OL}" stroke-width="3"/><path d="M36 24 q4 -8 14 -8" stroke="#FFB3B6" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+/* —— الهاتف —— */
+const PHONE=`<svg viewBox="0 0 220 200" class="phoneSvg"><ellipse cx="110" cy="190" rx="90" ry="8" fill="#000" opacity=".15"/><path d="M30 180 L50 90 H170 L190 180Z" fill="#C0392B" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><circle cx="110" cy="138" r="34" fill="#F6E7C8" stroke="${OL}" stroke-width="4"/><g fill="${OL}">${[0,1,2,3,4,5,6,7,8,9].map(i=>{const a=(i*30-200)*Math.PI/180;return `<circle cx="${(110+24*Math.cos(a)).toFixed(1)}" cy="${(138+24*Math.sin(a)).toFixed(1)}" r="4"/>`}).join('')}</g><circle cx="110" cy="138" r="8" fill="#C0392B"/><g class="hs"><path d="M24 60 Q20 30 50 28 H170 Q200 30 196 60 L176 70 Q170 52 150 54 H70 Q50 52 44 70Z" fill="#C0392B" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/></g></svg>`;
+
+/* ===== رسوم عالم العرس ===== */
+IC.shams=`<circle cx="50" cy="50" r="22" fill="#F2B33D" stroke="${OL}" stroke-width="4"/><g stroke="#F2B33D" stroke-width="6" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M20 80l9-9M71 29l9-9"/></g><circle cx="42" cy="46" r="3" fill="${OL}"/><circle cx="58" cy="46" r="3" fill="${OL}"/><path d="M42 56q8 6 16 0" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+IC.qamar=`<path d="M62 12 A38 38 0 1 0 88 66 A30 30 0 1 1 62 12Z" fill="#F6E7A8" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="58" r="4" fill="#E0CF85"/><circle cx="50" cy="76" r="3" fill="#E0CF85"/>`;
+IC.ard=`<circle cx="50" cy="50" r="38" fill="#4FB3D9" stroke="${OL}" stroke-width="4"/><path d="M28 30q10-6 18 2t-4 14q-10 4-6 14t-8 10q-8-8-10-20t10-20Z M58 22q12 2 20 14t-4 8q-8-6-14 2t-6 16q8 6 0 12t-10-4q-2-14 6-22t8-26Z" fill="#5FB36A" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+IC.nar=`<path d="M50 90 Q20 86 22 60 Q24 40 40 30 Q36 46 46 50 Q42 28 58 12 Q60 34 72 42 Q82 52 78 66 Q76 88 50 90Z" fill="#F28C3B" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M50 86 Q36 82 38 68 Q40 58 48 54 Q48 64 56 66 Q62 58 60 50 Q68 58 66 70 Q64 84 50 86Z" fill="#FFD24A"/><path d="M26 92h48" stroke="#8A5A33" stroke-width="7" stroke-linecap="round"/>`;
+IC.halwa=`<ellipse cx="50" cy="70" rx="40" ry="12" fill="#C9A35A" stroke="${OL}" stroke-width="4"/><path d="M14 66 Q14 40 50 38 Q86 40 86 66Z" fill="#8A3F1C" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M28 52q10-6 20 0t22 0" stroke="#B9653A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="46" r="3" fill="#E7C57A"/><circle cx="60" cy="48" r="3" fill="#E7C57A"/><circle cx="50" cy="42" r="3" fill="#7FB36A"/><path d="M46 30q2-10 10-14M54 30q4-8 12-8" stroke="#BBB" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`;
+IC.sahra=`<rect x="6" y="10" width="88" height="80" rx="12" fill="#FDE7B0"/><circle cx="72" cy="30" r="10" fill="#F2B33D"/><path d="M6 70 Q30 46 56 64 Q74 50 94 60 V90 H6Z" fill="#E7B66A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M6 80 Q40 62 70 80 Q82 74 94 76" fill="none" stroke="#C98F4A" stroke-width="4"/><path d="M30 58v-14M24 50h12M26 46h8" stroke="#3E8E5E" stroke-width="4" stroke-linecap="round"/>`;
+IC.bab=`<rect x="22" y="10" width="56" height="82" rx="6" fill="#8A5A33" stroke="${OL}" stroke-width="4"/><path d="M22 10 Q50 -6 78 10" fill="#A9744A" stroke="${OL}" stroke-width="4"/><rect x="30" y="22" width="40" height="28" rx="4" fill="#A9744A" stroke="${OL}" stroke-width="3"/><rect x="30" y="56" width="40" height="28" rx="4" fill="#A9744A" stroke="${OL}" stroke-width="3"/><circle cx="66" cy="54" r="4" fill="#F2B33D" stroke="${OL}" stroke-width="2"/>`;
+IC.dar=IC.bayt;
+IC.muallim=`<rect x="16" y="64" width="68" height="26" rx="4" fill="#3E8E5E" stroke="${OL}" stroke-width="4"/><path d="M24 76h20M54 72l14 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="30" r="16" fill="#C68B5E" stroke="${OL}" stroke-width="4"/><path d="M34 26 Q34 10 50 10 Q66 10 66 26Z" fill="#fff" stroke="${OL}" stroke-width="3"/><path d="M30 64 Q30 46 50 46 Q70 46 70 64" fill="#FBFAF2" stroke="${OL}" stroke-width="4"/>`;
+IC.muallima=`<rect x="16" y="64" width="68" height="26" rx="4" fill="#3E8E5E" stroke="${OL}" stroke-width="4"/><path d="M24 76h20M54 72l14 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M30 64 Q30 46 50 46 Q70 46 70 64" fill="#5A3C7A" stroke="${OL}" stroke-width="4"/><path d="M30 50 Q28 8 50 8 Q72 8 70 50 Q50 56 30 50Z" fill="#2F8F86" stroke="${OL}" stroke-width="4"/><ellipse cx="50" cy="30" rx="12" ry="14" fill="#D6A57C" stroke="${OL}" stroke-width="3"/>`;
+IC.talib=`<circle cx="50" cy="30" r="17" fill="#C99466" stroke="${OL}" stroke-width="4"/><path d="M33 26 Q33 10 50 10 Q67 10 67 26Z" fill="#F5EBD3" stroke="${OL}" stroke-width="3"/><path d="M28 90 Q28 50 50 50 Q72 50 72 90Z" fill="#fff" stroke="${OL}" stroke-width="4"/><rect x="58" y="58" width="22" height="26" rx="3" fill="#E5484D" stroke="${OL}" stroke-width="3"/>`;
+IC.taliba=`<path d="M28 90 Q28 50 50 50 Q72 50 72 90Z" fill="#F28C6B" stroke="${OL}" stroke-width="4"/><path d="M28 56 Q26 8 50 8 Q74 8 72 56 Q50 62 28 56Z" fill="#fff" stroke="${OL}" stroke-width="4"/><ellipse cx="50" cy="32" rx="13" ry="15" fill="#D6A57C" stroke="${OL}" stroke-width="3"/><rect x="58" y="60" width="22" height="26" rx="3" fill="#2F6FE0" stroke="${OL}" stroke-width="3"/>`;
+IC.salma=IC.taliba;
+function haraSVG(){const s=[];
+ s.push('<defs><linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141B3C"/><stop offset=".7" stop-color="#2E3266"/><stop offset="1" stop-color="#4A3B5E"/></linearGradient><radialGradient id="gLamp"><stop offset="0" stop-color="#FFD98A" stop-opacity=".8"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>');
+ s.push('<rect width="1600" height="900" fill="url(#gNight)"/>');
+ for(let i=0;i<90;i++){const x=(i*173)%1600,y=(i*97)%360,r=i%7===0?2.6:1.4;s.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${.4+((i*13)%60)/100}"/>`)}
+ s.push(`<path d="M1430 70 A46 46 0 1 0 1480 140 A38 38 0 1 1 1430 70Z" fill="#F6E7A8"/>`);
+ const G=790;const house=(x,w,h,c)=>{const y=G-h;s.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${OL}" stroke-width="4"/>`);for(let k=0;k<Math.floor(w/26);k++)s.push(`<rect x="${x+6+k*26}" y="${y-14}" width="16" height="16" fill="${c}" stroke="${OL}" stroke-width="3"/>`);s.push(`<rect x="${x+w/2-22}" y="${G-100}" width="44" height="100" rx="6" fill="#6B4226" stroke="${OL}" stroke-width="4"/>`);s.push(`<path d="M${x+18} ${y+40} h24 v30 h-24z" fill="#F7C873" stroke="${OL}" stroke-width="3"/>`)};
+ house(-20,230,330,'#B07A4E');house(200,180,250,'#C08A5A');house(1230,190,270,'#C08A5A');house(1410,220,350,'#B07A4E');
+ s.push(`<path d="M0 ${G} H1600 V900 H0Z" fill="#9C7650"/><path d="M0 ${G} H1600" stroke="${OL}" stroke-width="4"/>`);for(let r=0;r<4;r++)for(let x=(r%2)*60-60;x<1600;x+=120)s.push(`<rect x="${x+4}" y="${G+6+r*28}" width="112" height="24" rx="8" fill="${r%2?'#A8825A':'#B08A62'}" opacity=".9"/>`);
+ s.push('<path d="M0 230 Q400 300 800 250 T1600 230" fill="none" stroke="#3A2A1E" stroke-width="3"/>');
+ for(let i=0;i<16;i++){const x=40+i*100,y=236+Math.sin(i*.8)*28+(i>8?(i-8)*-2:0);s.push(`<circle cx="${x}" cy="${y+28}" r="26" fill="url(#gLamp)"/><path d="M${x} ${y} v10" stroke="#3A2A1E" stroke-width="2"/><path d="M${x-9} ${y+10} h18 l-3 22 h-12z" fill="${['#F2B33D','#E5484D','#2F8F86'][i%3]}" stroke="${OL}" stroke-width="2.5"/>`)}
+ return `<svg class="souq" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${s.join('')}</svg>`}
+const ENVELOPE=`<svg viewBox="0 0 420 300" class="env"><rect x="10" y="40" width="400" height="250" rx="16" fill="#FFF6E2" stroke="${OL}" stroke-width="6"/><path d="M10 60 L210 190 L410 60" fill="none" stroke="${OL}" stroke-width="5"/><g class="flap"><path d="M10 52 L210 180 L410 52 Q410 40 398 40 H22 Q10 40 10 52Z" fill="#F6E1B8" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/></g><circle cx="210" cy="178" r="34" fill="#B42F35" stroke="${OL}" stroke-width="5"/><path d="M196 178 q14 -18 28 0 q-14 18 -28 0Z" fill="#E5484D"/></svg>`;
+const DRUM=`<svg viewBox="0 0 80 70"><ellipse cx="40" cy="18" rx="32" ry="10" fill="#F6E7C8" stroke="${OL}" stroke-width="4"/><path d="M8 18 V52 Q40 70 72 52 V18" fill="#B42F35" stroke="${OL}" stroke-width="4"/><path d="M8 26 L24 56 L40 26 L56 56 L72 26" fill="none" stroke="#F2B33D" stroke-width="3"/></svg>`;
+const LANTERN=`<svg viewBox="0 0 120 170" class="lan"><path d="M60 6 v18" stroke="${OL}" stroke-width="5"/><circle cx="60" cy="6" r="6" fill="none" stroke="${OL}" stroke-width="4"/><path d="M30 34 h60 l-8 16 h-44z" fill="#C9A35A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M36 50 h48 l8 80 h-64z" fill="#FFE29A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M48 50 v80 M72 50 v80" stroke="#C9A35A" stroke-width="4"/><path d="M26 130 h68 l-10 18 h-48z" fill="#C9A35A" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="90" r="30" fill="#FFD24A" opacity=".35"/></svg>`;
+/* يدٌ طبيعيّة بنقشِ حنّاءٍ من الورد والأغصان: n = عدد أجزاء النّقش الظّاهرة */
+const HN='#7A2E0E';
+const HENNA=[
+ /* ١ وردة الكفّ */ `<g><circle cx="124" cy="236" r="9" fill="${HN}"/>${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="124" cy="217" rx="6" ry="11" fill="none" stroke="${HN}" stroke-width="3" transform="rotate(${a} 124 236)"/>`).join('')}<circle cx="124" cy="236" r="30" fill="none" stroke="${HN}" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/></g>`,
+ /* ٢ أطراف الأصابع */ `<g fill="${HN}"><path d="M76 76 C76 60 96 60 96 76 L96 86 Q86 92 76 86Z"/><path d="M102 54 C102 38 124 38 124 54 L124 66 Q113 72 102 66Z"/><path d="M130 68 C130 52 150 52 150 68 L150 80 Q140 86 130 80Z"/><path d="M156 102 C156 88 174 88 174 102 L174 112 Q165 117 156 112Z"/><ellipse cx="38" cy="164" rx="9" ry="10" transform="rotate(-35 38 164)"/></g>`,
+ /* ٣ غصنٌ إلى السّبّابة */ `<g fill="none" stroke="${HN}" stroke-width="3" stroke-linecap="round"><path d="M110 214 Q90 190 92 160 Q94 130 86 100"/><path d="M95 178 q-12 -6 -14 -18 q12 2 14 18Z M90 140 q12 -6 12 -18 q-12 4 -12 18Z M88 118 q-10 -4 -12 -14 q10 2 12 14Z" fill="${HN}" stroke="none"/></g>`,
+ /* ٤ غصنٌ إلى الوسطى والبنصر */ `<g fill="none" stroke="${HN}" stroke-width="3" stroke-linecap="round"><path d="M128 206 Q118 150 113 84"/><path d="M140 210 Q146 160 140 98"/><circle cx="113" cy="96" r="5" fill="${HN}" stroke="none"/><circle cx="140" cy="110" r="5" fill="${HN}" stroke="none"/><path d="M118 150 q-12 -4 -14 -14 q12 0 14 14Z M143 160 q12 -4 14 -14 q-12 0 -14 14Z" fill="${HN}" stroke="none"/></g>`,
+ /* ٥ ورقٌ حول الوردة */ `<g fill="${HN}"><path d="M86 250 q16 -16 30 -6 q-16 16 -30 6Z"/><path d="M162 250 q-16 -16 -30 -6 q16 16 30 6Z"/><path d="M124 290 q-10 -16 0 -26 q10 10 0 26Z"/></g>`,
+ /* ٦ وردةٌ على الإبهام */ `<g><circle cx="52" cy="190" r="5" fill="${HN}"/>${[0,72,144,216,288].map(a=>`<ellipse cx="52" cy="181" rx="4" ry="7" fill="none" stroke="${HN}" stroke-width="2.5" transform="rotate(${a} 52 190)"/>`).join('')}</g>`,
+ /* ٧ غصنٌ إلى الخنصر */ `<g fill="none" stroke="${HN}" stroke-width="3" stroke-linecap="round"><path d="M150 222 Q170 190 165 126"/><path d="M166 170 q12 -6 12 -18 q-12 4 -12 18Z" fill="${HN}" stroke="none"/><circle cx="165" cy="136" r="4" fill="${HN}" stroke="none"/></g>`,
+ /* ٨ سوار المعصم */ `<g fill="none" stroke="${HN}" stroke-width="3"><path d="M82 292 Q118 302 152 292"/><path d="M80 304 Q118 314 150 304"/><g fill="${HN}" stroke="none">${[90,104,118,132,146].map(x=>`<circle cx="${x}" cy="${299+Math.abs(x-118)/10}" r="3"/>`).join('')}</g></g>`];
+function HAND(n){return `<svg viewBox="0 0 220 330" class="hand"><path d="M80 324 C76 286 72 256 66 230 C56 216 40 198 32 176 C27 160 40 150 50 160 C60 172 70 186 76 194 L74 76 C74 58 98 58 98 76 L100 152 L100 54 C100 36 126 36 126 54 L128 152 L128 68 C128 50 152 50 152 68 L154 158 L154 102 C154 86 176 86 176 102 L176 196 C176 244 166 286 152 324 Z" fill="#E6B48C" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/><path d="M99 152 V96 M127 152 V90 M153 158 V122" stroke="#C98D63" stroke-width="2.5" stroke-linecap="round"/><path d="M82 210 Q96 226 100 250" stroke="#D29A70" stroke-width="2.5" fill="none" stroke-linecap="round"/>${HENNA.slice(0,n).map((p,i)=>`<g class="${i===n-1?'hn':''}">${p}</g>`).join('')}</svg>`}
+const DRESS=`<svg viewBox="0 0 200 280" class="dress"><path d="M100 10 v20" stroke="${OL}" stroke-width="5"/><path d="M70 40 Q100 26 130 40 L140 120 L170 250 Q100 270 30 250 L60 120Z" fill="#F6E1B8" stroke="${OL}" stroke-width="5" stroke-linejoin="round" stroke-dasharray="10 8"/><path d="M90 270 v-20 M110 270 v-20 M60 274 h80" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"/></svg>`;
+
+/* بابٌ عُمانيٌّ خشبيٌّ منقوش بمساميرَ نحاسيّة */
+function DOOR(c){const st=[];for(let r=0;r<7;r++)for(const x of [38,62,86,214,238,262])st.push(`<circle cx="${x}" cy="${118+r*30}" r="4.5" fill="#E7B84A" stroke="${OL}" stroke-width="1.5"/>`);
+ const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#7A4A26" stroke="#4A2E1C" stroke-width="3"/><path d="M${x+w/2} ${y+10} q-12 ${h/2-10} 0 ${h-20} q12 ${-(h/2-10)} 0 ${-(h-20)}Z" fill="none" stroke="#A9744A" stroke-width="3"/><circle cx="${x+w/2}" cy="${y+h/2}" r="6" fill="#A9744A"/>`;
+ return `<svg viewBox="0 0 300 350" class="doorSvg"><path d="M6 346 V96 Q6 6 150 6 Q294 6 294 96 V346Z" fill="#EFE2C8" stroke="${OL}" stroke-width="5"/><path d="M22 340 V100 Q22 22 150 22 Q278 22 278 100 V340Z" fill="${c}" opacity=".18"/><path d="M28 98 Q28 30 150 30 Q272 30 272 98Z" fill="#6B4226" stroke="${OL}" stroke-width="4"/>${[0,1,2,3,4,5,6].map(k=>{const a=Math.PI*(k+.5)/7;return `<path d="M150 98 L${(150-118*Math.cos(a)).toFixed(1)} ${(98-62*Math.sin(a)).toFixed(1)}" stroke="#A9744A" stroke-width="5"/>`}).join('')}<circle cx="150" cy="98" r="14" fill="#E7B84A" stroke="${OL}" stroke-width="3"/>
+ <g class="leafR"><rect x="150" y="98" width="122" height="240" fill="#8A5A33" stroke="${OL}" stroke-width="4"/>${panel(168,112,86,96)}${panel(168,222,86,100)}</g>
+ <g class="leafL"><rect x="28" y="98" width="122" height="240" fill="#8A5A33" stroke="${OL}" stroke-width="4"/>${panel(46,112,86,96)}${panel(46,222,86,100)}</g>
+ <rect x="142" y="98" width="16" height="240" fill="#6B4226" stroke="${OL}" stroke-width="3"/>${[120,170,220,270,320].map(y=>`<circle cx="150" cy="${y}" r="4" fill="#E7B84A"/>`).join('')}
+ ${st.join('')}<circle cx="128" cy="230" r="11" fill="none" stroke="#E7B84A" stroke-width="5"/><circle cx="172" cy="230" r="11" fill="none" stroke="#E7B84A" stroke-width="5"/>
+ <rect x="0" y="336" width="300" height="14" rx="4" fill="#C9B48E" stroke="${OL}" stroke-width="3"/></svg>`}
+/* ===== القرنقشوه ===== */
+function BAG(c){return `<svg viewBox="0 0 220 240" class="bagSvg"><ellipse cx="110" cy="232" rx="80" ry="7" fill="#000" opacity=".15"/><path d="M60 60 Q40 120 44 180 Q50 226 110 228 Q170 226 176 180 Q180 120 160 60Z" fill="${c}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><path d="M60 60 Q110 80 160 60 Q150 40 110 44 Q70 40 60 60Z" fill="${c}" stroke="${OL}" stroke-width="5"/><path d="M70 62 Q110 90 150 62" stroke="#F2B33D" stroke-width="7" fill="none"/><path d="M110 70 q-22 -38 -6 -54 M110 70 q22 -38 6 -54" stroke="#F2B33D" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M58 150 Q110 170 164 150" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="10 10" opacity=".7"/><path d="M72 110 q10 30 4 70" stroke="#fff" stroke-width="7" fill="none" opacity=".25" stroke-linecap="round"/></svg>`}
+function CANDY(c,r){return `<svg viewBox="0 0 120 70" class="candy"><path d="M30 35 L4 14 L10 35 L4 56Z" fill="${c}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M90 35 L116 14 L110 35 L116 56Z" fill="${c}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="35" rx="34" ry="24" fill="${c}" stroke="${OL}" stroke-width="3.5"/><path d="M38 26 q20 -12 44 0" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>${r?`<path d="M92 32 q10 -14 18 -6 q-6 8 -18 6Z M92 38 q10 14 18 6 q-6 -8 -18 -6Z" fill="${r}" stroke="${OL}" stroke-width="2"/>`:''}</svg>`}
+function JAR(n){const C=['#E5484D','#2F6FE0','#F2B33D','#2EAD65','#C2306A','#7B5CD6','#F28C3B','#4FB3D9'];let s='';for(let i=0;i<n;i++){const x=58+(i%3)*44,y=232-Math.floor(i/3)*40;s+=`<g transform="translate(${x-30} ${y-18}) scale(.5)" class="hn">${CANDY(C[i]).replace('<svg viewBox="0 0 120 70" class="candy">','').replace('</svg>','')}</g>`}
+ return `<svg viewBox="0 0 220 300" class="jar"><rect x="70" y="20" width="80" height="26" rx="8" fill="#C9A35A" stroke="${OL}" stroke-width="4"/><path d="M60 46 H160 Q190 60 190 110 V250 Q190 280 160 280 H60 Q30 280 30 250 V110 Q30 60 60 46Z" fill="#E8F4FB" fill-opacity=".7" stroke="${OL}" stroke-width="5"/>${s}<path d="M48 90 q-6 60 0 150" stroke="#fff" stroke-width="8" fill="none" opacity=".8" stroke-linecap="round"/></svg>`}
+const BIGCANDY=`<svg viewBox="0 0 260 300" class="hand"><g transform="translate(10 20) scale(2)">${CANDY('#E5484D','#C2306A').replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(40 170) scale(1.5)">${CANDY('#2F6FE0').replace(/<\/?svg[^>]*>/g,'')}</g><text x="0" y="0"></text></svg>`;
+/* ===== أشياء تدخل الكيس ===== */
+IC.tuffaha=`<path d="M50 30 Q30 18 18 34 Q6 54 20 76 Q32 94 50 86 Q68 94 80 76 Q94 54 82 34 Q70 18 50 30Z" fill="#E5484D" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M50 30 Q50 18 56 10" stroke="#6B4226" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 22 Q66 8 80 14 Q72 28 54 22Z" fill="#5FB36A" stroke="${OL}" stroke-width="3"/><path d="M28 44 q-4 12 2 22" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`;
+IC.kura=`<circle cx="50" cy="52" r="38" fill="#fff" stroke="${OL}" stroke-width="4"/><path d="M50 14 Q66 30 50 52 Q34 30 50 14Z M12 52 Q30 40 50 52 Q30 66 18 74Z M88 52 Q70 40 50 52 Q70 66 82 74Z M50 52 Q40 72 50 90 Q60 72 50 52Z" fill="#2F6FE0" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+IC.kummathra=`<path d="M50 20 Q40 22 40 40 Q40 50 30 60 Q20 74 30 86 Q42 96 58 92 Q76 88 76 70 Q76 58 64 48 Q60 42 60 34 Q60 20 50 20Z" fill="#B8D458" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M52 20 Q54 10 60 6" stroke="#6B4226" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 14 Q68 6 76 14 Q66 20 56 14Z" fill="#5FB36A" stroke="${OL}" stroke-width="2.5"/><path d="M36 66 q-2 10 6 16" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`;
+IC.daftar=`<rect x="20" y="12" width="62" height="78" rx="6" fill="#2EAD65" stroke="${OL}" stroke-width="4"/><rect x="30" y="12" width="52" height="78" rx="4" fill="#45C27C" stroke="${OL}" stroke-width="4"/><path d="M14 24h12M14 40h12M14 56h12M14 72h12" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><rect x="40" y="28" width="32" height="16" rx="3" fill="#fff" stroke="${OL}" stroke-width="3"/>`;
+IC.miftah=`<circle cx="30" cy="50" r="18" fill="#F2B33D" stroke="${OL}" stroke-width="4"/><circle cx="30" cy="50" r="7" fill="#FFF6E0" stroke="${OL}" stroke-width="3"/><path d="M46 46 H88 V54 H46Z" fill="#F2B33D" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M72 54 v12 h8 v-12 M84 54 v8" stroke="${OL}" stroke-width="4" fill="#F2B33D" stroke-linejoin="round"/>`;
+IC.kas=`<path d="M26 12 H74 L66 86 Q50 92 34 86Z" fill="#DCEFF8" fill-opacity=".9" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M30 40 H70 L66 84 Q50 89 34 84Z" fill="#F28C3B" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M34 20 l4 56" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/>`;
+IC.kub=`<path d="M20 26 H70 V76 Q70 88 58 88 H32 Q20 88 20 76Z" fill="#2F6FE0" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M70 38 Q88 38 88 54 Q88 70 70 70" fill="none" stroke="${OL}" stroke-width="8"/><path d="M70 38 Q88 38 88 54 Q88 70 70 70" fill="none" stroke="#2F6FE0" stroke-width="3"/><ellipse cx="45" cy="26" rx="25" ry="5" fill="#8A5A33" stroke="${OL}" stroke-width="3"/><path d="M38 18 q-4 -8 2 -14 M52 18 q-4 -8 2 -14" stroke="#BBB" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+IC.qidr=`<path d="M14 44 H86 V70 Q86 88 64 88 H36 Q14 88 14 70Z" fill="#9AA5B1" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M14 52 H4 M86 52 H96" stroke="${OL}" stroke-width="7" stroke-linecap="round"/><path d="M10 44 Q50 22 90 44Z" fill="#B7C1CB" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="30" r="6" fill="#6B7682" stroke="${OL}" stroke-width="3"/><path d="M24 60 v18" stroke="#fff" stroke-width="5" opacity=".5" stroke-linecap="round"/>`;
+IC.sahn=`<ellipse cx="50" cy="60" rx="44" ry="20" fill="#fff" stroke="${OL}" stroke-width="4"/><ellipse cx="50" cy="56" rx="28" ry="11" fill="#F2F4F7" stroke="#2F6FE0" stroke-width="3"/><path d="M14 58 Q50 84 86 58" fill="none" stroke="#2F6FE0" stroke-width="3" opacity=".6"/>`;
+const _cnd=(c)=>`<g transform="translate(2 22) scale(.8)">${CANDY(c).replace(/<\/?svg[^>]*>/g,'')}</g>`;
+IC.hamra=_cnd('#E5484D');IC.safra=_cnd('#F2B33D');IC.bayda=_cnd('#FFFFFF');
+function HOUSE(){const d=DOOR('#F2B33D').replace(/<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
+ const cren=[...Array(12)].map((_,k)=>`<rect x="${28+k*47}" y="18" width="26" height="26" fill="#C98F5A" stroke="${OL}" stroke-width="4"/>`).join('');
+ const win=x=>`<rect x="${x}" y="110" width="70" height="86" rx="10" fill="#FFD36B" stroke="${OL}" stroke-width="5"/><path d="M${x+35} 110 V196 M${x} 152 H${x+70}" stroke="#7A4A26" stroke-width="5"/><rect x="${x-8}" y="196" width="86" height="10" rx="3" fill="#A8703F" stroke="${OL}" stroke-width="3"/>`;
+ return `<svg viewBox="0 0 600 470" class="env houseSvg">${cren}<rect x="20" y="40" width="560" height="430" fill="#C98F5A" stroke="${OL}" stroke-width="5"/><path d="M40 90h70M470 300h80M60 380h60M500 140h50" stroke="#A8703F" stroke-width="5" stroke-linecap="round"/>${win(70)}${win(460)}
+ <svg x="180" y="168" width="240" height="280" viewBox="0 0 300 350">${d}</svg>
+ <g><path d="M136 236 v26" stroke="${OL}" stroke-width="3"/><path d="M124 262 h24 l-4 34 h-16Z" fill="#F2B33D" stroke="${OL}" stroke-width="3"/><circle cx="136" cy="279" r="7" fill="#FFF3B0"/></g>
+ <rect x="160" y="446" width="280" height="22" rx="4" fill="#B69A7A" stroke="${OL}" stroke-width="4"/></svg>`}
+IC.candyG=_cnd('#2EAD65');
+
+/* ===== الأصوات القصيرة ===== */
+let SOUND=true;
+const SFX=(()=>{let ctx=null;const C=()=>{if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return ctx};
+ function tone(f,d,o={}){const c=C();if(!c||!SOUND)return;const t=c.currentTime+(o.at||0),g=c.createGain(),os=c.createOscillator();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(o.v||.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);os.connect(g).connect(c.destination);os.start(t);os.stop(t+d+.02)}
+ return{C,pop(){tone(620,.12,{to:900})},yes(){tone(660,.12);tone(990,.18,{at:.1})},no(){tone(220,.25,{type:'triangle',to:150})},
+  clack(){tone(140,.08,{type:'square',v:.22});tone(1800,.05,{v:.08,at:.02})},boing(){tone(180,.45,{type:'sine',to:620,v:.22});tone(620,.25,{at:.3,to:300})},
+  magic(){[523,659,784,1046].forEach((f,i)=>tone(f,.25,{at:i*.08,v:.12}))},cheer(){[523,659,784,1046,1318].forEach((f,i)=>tone(f,.3,{at:i*.1,v:.14}))},
+  rattle(){for(let i=0;i<10;i++)tone(300+Math.random()*80,.04,{type:'square',v:.06,at:i*.08})},scan(){tone(400,.9,{to:1600,v:.08,type:'sawtooth'})}}})();
+const $=id=>document.getElementById(id);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+const stage=$('stage');let SCL=1;
+function fit(){SCL=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${SCL})`}
+addEventListener('resize',fit);fit();
+
+
+/* ===== احتفال ===== */
+function confetti(){const cv=$('confetti'),cx=cv.getContext('2d');const cols=['#E5484D','#2F6FE0','#F2B33D','#2EAD65','#fff'];
+ const P=[...Array(150)].map(()=>({x:Math.random()*1600,y:-20-Math.random()*300,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0],w:8+Math.random()*10}));
+ let f=0;(function tick(){cx.clearRect(0,0,1600,900);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-3,p.w,6);cx.restore()});if(++f<240)requestAnimationFrame(tick);else cx.clearRect(0,0,1600,900)})()}
+
+/* ===== الرّسوم ===== */
+$('bg').innerHTML=haraSVG();
+document.querySelectorAll('[data-ui]').forEach(e=>e.outerHTML=UI[e.dataset.ui].replace('<svg','<svg class="'+(e.className||'')+'"'));
+const SEIF=person('man').replace('viewBox="0 0 200 300"','viewBox="38 14 124 150"');
+document.querySelectorAll('[data-seif]').forEach(e=>e.innerHTML=SEIF);
+$('env1').innerHTML=HOUSE();$('pS1').innerHTML=person('man','wave');$('pB1').innerHTML=person('boy','wave');$('pG1').innerHTML=person('girl','wave');
+$('hand3').innerHTML=BIGCANDY;$('dsM').innerHTML=BAG('#2F6FE0');$('dsF').innerHTML=BAG('#E5484D');$('fcf6').innerHTML=LANTERN;
+$('ph9').innerHTML=['boy','girl','man','girl','boy'].map(k=>person(k,'wave')).join('');
+
+/* ===== الكلمات: [الكلمة، الجنس، العلامة، الرّسم] ===== */
+const W={qalam:['قَلَمٌ','M','0','qalam'],kitab:['كِتابٌ','M','0','kitab'],daftar:['دَفْتَرٌ','M','0','daftar'],miftah:['مِفْتاحٌ','M','0','miftah'],
+ tuffaha:['تُفّاحَةٌ','F','ة','tuffaha'],kura:['كُرَةٌ','F','ة','kura'],tamra:['تَمْرَةٌ','F','ة','tamra'],
+ halwa:['حَلْوى','F','ى','candyG'],kummathra:['كُمَّثْرى','F','ى','kummathra'],
+ hamra:['حَمْراءُ','F','اء','hamra'],safra:['صَفْراءُ','F','اء','safra'],
+ kas:['كَأْسٌ','F','0','kas'],qidr:['قِدْرٌ','F','0','qidr'],kub:['كوبٌ','M','0','kub'],sahn:['صَحْنٌ','M','0','sahn'],
+};
+const ico=k=>svg(W[k][3]);
+
+/* ===== التّنقّل ===== */
+const slides=[...document.querySelectorAll('.slide')];let cur=0,unlocked=false;
+function go(i){if(i<0||i>=slides.length)return;if(i>0&&!unlocked)return;slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
+ $('counter').textContent=AR(cur+1)+' / '+AR(slides.length);$('prev').disabled=cur===0;$('next').disabled=cur===slides.length-1||!unlocked;
+ const t=slides[cur].querySelector('template.notes');$('notesBody').innerHTML=t?t.innerHTML:'';
+ if(cur===slides.length-1){SFX.cheer();confetti()}}
+$('next').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(['ArrowLeft','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowRight','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+$('bSound').onclick=e=>{SOUND=!SOUND;const b=e.currentTarget;b.querySelector('svg').outerHTML=UI[SOUND?'sound':'mute'];b.querySelector('span').textContent=SOUND?'الصوت':'صامت'};
+$('bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}};
+$('bNotes').onclick=()=>$('notes').classList.toggle('open');$('closeNotes').onclick=()=>$('notes').classList.remove('open');
+function ready(id){const d=$(id);if(d.classList.contains('open')||d.classList.contains('ready'))return;d.classList.add('ready');SFX.magic()}
+document.querySelectorAll('.disc .rv').forEach(b=>b.onclick=()=>{const d=b.closest('.disc');d.classList.remove('ready');d.classList.add('open');SFX.magic();d.dispatchEvent(new Event('reveal'))});
+/* سحبٌ عامّ */
+function dragger(el,onDrop){let sx,sy,dr=false;
+ el.addEventListener('pointerdown',e=>{if(el.dataset.lock)return;dr=true;sx=e.clientX;sy=e.clientY;el.classList.remove('back');el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!dr)return;el.style.transform=`translate(${(e.clientX-sx)/SCL}px,${(e.clientY-sy)/SCL}px)`});
+ el.addEventListener('pointerup',e=>{if(!dr)return;dr=false;el.classList.remove('drag');el.classList.add('back');if(!onDrop(e.clientX,e.clientY))el.style.transform=''})}
+const inside=(el,x,y)=>{const r=el.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom};
+
+/* ===== ١ الدّعوة ===== */
+$('go1').onclick=()=>{document.querySelector('.s1').classList.add('open');SFX.magic();setTimeout(()=>{unlocked=true;$('next').disabled=false},1800)};
+
+/* ===== ٢ البابان ===== */
+(()=>{const Q=['qalam','tuffaha','halwa','kitab','hamra','miftah','kura','kummathra'];let i=0;const g=$('gs2');
+ function set(){g.style.transform='';g.classList.remove('back');if(i>=Q.length){g.style.visibility='hidden';$('q2').textContent='امتلأ الكيسان!';ready('dc2');$('b2').textContent='انظروا إلى كلماتِ الكيسِ الأحمر… ماذا تحملُ في آخرِها؟';return}
+  const k=Q[i];$('gi2').innerHTML=ico(k);$('gw2').textContent=W[k][0];g.dataset.lock=''}
+ dragger(g,(x,y)=>{const k=Q[i];if(!k)return false;const dM=$('dM'),dF=$('dF');let t=inside(dM,x,y)?'M':inside(dF,x,y)?'F':null;if(!t)return false;
+  if(t===W[k][1]){SFX.yes();const D=$(t==='M'?'dM':'dF');D.classList.add('opening');setTimeout(()=>D.classList.remove('opening'),700);const L=$(t==='M'?'lM':'lF');L.insertAdjacentHTML('beforeend',`<div class="gw"><span class="${t}">${W[k][0]}</span>${t==='F'?`<span class="mk">ـ${W[k][2]==='اء'?'اء':W[k][2]}</span>`:''}</div>`);
+   $('b2').textContent=t==='M'?`هذا ${W[k][0].replace(/[ٌُ]$/,'')}… إلى الكيسِ الأزرق!`:`هذه ${W[k][0].replace(/[ٌُ]$/,'')}… إلى الكيسِ الأحمر!`;
+   i++;$('c2').textContent=AR(i)+' / ٨';g.style.transform='';setTimeout(set,300);return true}
+  SFX.no();shake($(t==='M'?'dM':'dF'));$('b2').textContent=`قولوا معي: «${t==='M'?'هذا':'هذه'} ${W[k][0].replace(/[ٌُ]$/,'')}»… هل يصحّ؟`;return false});
+ $('dc2').addEventListener('reveal',()=>{$('dF').classList.add('show');$('b2').textContent='هذه أشرطةُ التّأنيث… في آخرِ الكلمة!'});
+ set();})();
+
+/* ===== ٤ ارسموا الحنّاء ===== */
+(()=>{const Q=['tamra','kummathra','hamra','daftar','kura','halwa','miftah','safra'];let i=0,n=0,lock=false;$('hand4').innerHTML=JAR(0);
+ function set(){lock=false;$('fb4').textContent='';if(i>=Q.length){$('wi4').innerHTML='';$('ww4').textContent='امتلأ المرطبان!';$('mo4').style.visibility='hidden';SFX.cheer();$('b4').textContent='امتلأ المرطبانُ بحلوى أشرطتِكم الصّحيحة!';return}
+  const k=Q[i];$('wi4').innerHTML=ico(k);$('ww4').textContent=W[k][0]}
+ $('mo4').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(lock||i>=Q.length)return;const k=Q[i];
+  if(b.dataset.m===W[k][2]){lock=true;n++;SFX.yes();$('hand4').innerHTML=JAR(n);$('c4').textContent=AR(n)+' / ٨';
+   $('fb4').innerHTML=W[k][2]==='0'?`<span style="color:var(--M)">${W[k][0]}: مذكّرٌ بلا شريط</span>`:`<span style="color:#C2306A">${W[k][0]}: شريطُها ـ${W[k][2]}</span>`;i++;setTimeout(set,1400)}
+  else{SFX.no();shake(b);$('fb4').innerHTML='<span style="color:var(--bad)">انظروا إلى آخرِ الكلمةِ جيّدًا.</span>'}});
+ set();})();
+
+/* ===== ٥ بلا نقش ===== */
+(()=>{const Q=['kas','kub','qidr','sahn'];let i=0,lock=false;$('seif5').innerHTML=person('man');
+ function set(){lock=false;$('fb5').textContent='';if(i>=Q.length){$('sy5').innerHTML='';$('wi5').innerHTML='';$('ww5').textContent='؟';ready('dc5');$('b5').textContent='كيف عرفتم كيسَ كلِّ كلمة؟';return}
+  const k=Q[i],w=W[k][0];$('wi5').innerHTML=ico(k);$('ww5').textContent=w;
+  $('sy5').innerHTML=[['M','هذا'],['F','هذه']].sort(()=>Math.random()-.5).map(([g,t])=>`<button data-g="${g}">${t} ${w}</button>`).join('');
+  $('sy5').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(lock)return;if(b.dataset.g===W[k][1]){lock=true;SFX.yes();b.style.borderColor='var(--ok)';b.style.background='#E5F7EC';
+    $('lg5').insertAdjacentHTML('beforeend',`<div class="row"><span class="${W[k][1]}">${b.textContent}</span></div>`);$('b5').textContent=W[k][1]==='F'?'بلا شريط… لكنّنا نقولُ «هذه»! إذن مكانُها الكيسُ الأحمر.':'نقولُ «هذا»… إذن مكانُه الكيسُ الأزرق.';i++;setTimeout(set,1700)}
+   else{SFX.no();shake(b);$('fb5').innerHTML='<span style="color:var(--bad)">قولوها بصوتٍ عالٍ… هل تبدو صحيحة؟</span>'}})}
+ set();})();
+
+/* ===== ٦ الفانوس ===== */
+(()=>{const C=['kas','kub','qidr','kitab','tuffaha','sahn','halwa','qalam'];let i=0,tm=null;const fc=$('fc6');
+ function timer(){clearInterval(tm);let t=5;$('tn6').textContent=AR(t);const tr=$('tr6');tr.style.transition='none';tr.style.strokeDashoffset=0;void tr.getBoundingClientRect();tr.style.transition='stroke-dashoffset 1s linear';
+  tm=setInterval(()=>{t--;$('tn6').textContent=AR(Math.max(t,0));tr.style.strokeDashoffset=276.5*(5-t)/5;if(t<=2&&t>0)SFX.pop();if(t<=0){clearInterval(tm);SFX.magic();$('b6').textContent='انتهى الوقت! لنكشف.'}},1000)}
+ $('fl6').onclick=()=>{if(i>=C.length)i=0;const k=C[i];const open=()=>{$('ic6').innerHTML=ico(k);$('w6').textContent=W[k][0];$('ph6').innerHTML=`<span class="${W[k][1]}">${W[k][1]==='M'?'هذا':'هذه'} ${W[k][0]}</span>`;$('ph6').classList.remove('on');fc.classList.add('on');$('rv6').disabled=false;timer();i++;$('c6').textContent='الكلمات: '+AR(i)+' / ٨';$('b6').textContent='قولوا معًا… هيّا!'};
+  if(fc.classList.contains('on')){fc.classList.remove('on');setTimeout(open,650)}else open();SFX.pop()};
+ $('rv6').onclick=()=>{clearInterval(tm);$('ph6').classList.add('on');SFX.yes();$('rv6').disabled=true;const k=C[i-1];$('b6').textContent=W[k][1]==='F'?'هذه… مؤنّثةٌ وإن لم تحملْ شريطًا!':'هذا… مذكّر.'}})();
+
+/* ===== ٧ الخيّاط ===== */
+(()=>{const Q=[['لَذيذٌ','لَذيذَةٌ'],['صَغيرٌ','صَغيرَةٌ'],['حُلْوٌ','حُلْوَةٌ'],['كَبيرٌ','كَبيرَةٌ'],['جَميلٌ','جَميلَةٌ']];let i=0,lock=false;
+ $('dw7').innerHTML=CANDY('#F6E1B8');
+ $('sp7').innerHTML=['ة','ى','اء'].map(m=>`<div class="spool" data-m="${m}">ـ${m}</div>`).join('');
+ function set(){lock=false;$('dw7').innerHTML=CANDY('#F6E1B8');$('tw7').classList.remove('F');$('fb7').textContent='';
+  if(i>=Q.length){$('tww7').textContent='اكتملَ التّغليف!';$('ti7').innerHTML='';$('sp7').style.visibility='hidden';SFX.cheer();$('b7').textContent='أحسنتم! شريطُ التّاءِ المربوطةِ يصنعُ المؤنّثَ من المذكّر.';return}
+  const q=Q[i];$('ti7').innerHTML=q[2]?svg(q[2]):'';$('tww7').textContent=q[0]}
+ $('sp7').querySelectorAll('.spool').forEach(sp=>dragger(sp,(x,y)=>{if(lock||i>=Q.length||!inside($('tw7'),x,y))return false;
+  if(sp.dataset.m!=='ة'){SFX.no();shake($('tw7'));$('fb7').innerHTML='<span style="color:var(--bad)">هذا الشّريطُ لا يناسبُ هذه الكلمة.</span>';return false}
+  lock=true;sp.style.transform='';SFX.magic();const q=Q[i];$('tww7').textContent=q[1];if(q[3])$('ti7').innerHTML=svg(q[3]);$('tw7').classList.add('F');$('dw7').innerHTML=CANDY('#E5484D','#C2306A');
+  $('lg7').insertAdjacentHTML('beforeend',`<div class="row"><span class="M">${q[0]}</span> ← <span class="F">${q[1]}</span></div>`);i++;setTimeout(set,1800);return true}));
+ set();})();
+
+/* ===== ٨ الزّفّة ===== */
+(()=>{const Q=['tuffaha','kub','kas','halwa','qalam','kummathra','hamra','kitab','qidr','kura'];let i=0,lock=false,sc={A:0,B:0};const out=new Set();
+ function set(){lock=false;out.clear();$('fb8').textContent='';document.querySelectorAll('.s8 .bt').forEach(b=>b.style.opacity=1);
+  if(i>=Q.length){$('i8').innerHTML='';$('w8').textContent='انتهى السّباق!';$('fb8').textContent=sc.A===sc.B?'تعادلٌ جميل!':(sc.A>sc.B?'فازَ فريقُ الصّقور!':'فازَ فريقُ اللّؤلؤ!');$('nx8').style.display='none';SFX.cheer();confetti();return}
+  const k=Q[i];$('i8').innerHTML=ico(k);$('w8').textContent=W[k][0];$('c8').textContent='الكلمة '+AR(i+1)+' / '+AR(Q.length)}
+ document.querySelectorAll('.s8 .bt').forEach(bt=>bt.querySelectorAll('button').forEach(b=>b.onclick=()=>{const T=bt.dataset.t;if(lock||out.has(T)||i>=Q.length)return;const k=Q[i];
+  if(b.dataset.g===W[k][1]){lock=true;sc[T]++;$('s'+T).textContent=AR(sc[T]);$('z'+T).insertAdjacentHTML('beforeend',CANDY(['#E5484D','#2F6FE0','#F2B33D','#2EAD65','#C2306A'][sc[T]%5]));SFX.clack();$('fb8').innerHTML=`<span class="${W[k][1]}">${W[k][1]==='M'?'هذا':'هذه'} ${W[k][0]}</span>`}
+  else{out.add(T);SFX.no();shake(b);bt.style.opacity=.4;$('fb8').innerHTML='<span style="color:var(--bad)">خطأ! الفرصةُ للفريقِ الآخر.</span>';if(out.size===2){lock=true;$('fb8').innerHTML=`<span class="${W[k][1]}">${W[k][1]==='M'?'هذا':'هذه'} ${W[k][0]}</span>`}}}));
+ $('nx8').onclick=()=>{if(i<Q.length){i++;set()}};set();})();
+
+$('next').disabled=true;$('prev').disabled=true;
+$('notesBody').innerHTML=slides[0].querySelector('template.notes').innerHTML;
+
+</script>
+<script src="kawn-data.js" defer></script>
+<script src="kawn-entry.js?v=4" defer></script>
+</body>
+</html>
