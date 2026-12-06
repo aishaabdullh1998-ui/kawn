@@ -76,7 +76,9 @@ function st(){try{return JSON.parse(ls.getItem(KEY))||{}}catch(e){return {}}}
 function put(o){try{ls.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function sid(){var s='';try{s=ls.getItem('kawn-sid')}catch(e){}if(!s){s=Math.random().toString(36).slice(2,10);try{ls.setItem('kawn-sid',s)}catch(e){}}return s}
 var test=/[?&#]chk-test/.test(location.href);
-function mode(){var m=location.href.match(/[?&#]chk-test=?(\w*)/);if(m)return m[1]==='te'?'te':'st';var r=role();return r&&(r.r==='st'||r.r==='te')?r.r:''}
+/* يظهر التحدّي الفردي للجميع (قد يدخل الطالب من جهاز أبيه أو معلّمه)، وتُسجَّل فئة الجهاز في الجدول */
+var RL={st:'طالب مدرسة',te:'معلم',pa:'ولي أمر',un:'طالب جامعي',ot:'غير ذلك'};
+function mode(){var m=location.href.match(/[?&#]chk-test=?(\w*)/);if(m)return m[1]==='te'?'te':'st';var r=role();if(CLASS_ON&&r&&r.r==='te')return 'te';return 'st'}
 
 function send(d){if(!URL)return;var q=new URLSearchParams();Object.keys(d).forEach(function(k){q.set(k,d[k])});
  try{fetch(URL+'?'+q.toString(),{method:'GET',mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
@@ -142,7 +144,7 @@ function run(phase,done){
 window.addEventListener('keydown',function(e){if(!open)return;var b=document.getElementById('kchk');if(e.key==='Tab')return;if(b&&b.contains(e.target)&&(e.key==='Enter'||e.key===' '))return;e.preventDefault();e.stopImmediatePropagation()},true);
 
 function rec(phase,score,ans){var o=st();o[phase]=score;o[phase+'T']=Date.now();put(o);var r=role()||{};
- send({kind:'تحدي',mode:'طالب',n:1,phase:phase==='pre'?'قبلي':'بعدي',world:(document.title||page).split(/[|·—-]/)[0].trim(),page:page,score:score,total:W[phase].length,ans:ans,sid:sid(),gov:r.g||'',v:'1'})}
+ send({kind:'تحدي',mode:(RL[(role()||{}).r]||'لم يحدد'),n:1,phase:phase==='pre'?'قبلي':'بعدي',world:(document.title||page).split(/[|·—-]/)[0].trim(),page:page,score:score,total:W[phase].length,ans:ans,sid:sid(),gov:r.g||'',v:'1'})}
 
 
 /* ===== تحدّي الصف: للمعلم على السبورة ===== */
