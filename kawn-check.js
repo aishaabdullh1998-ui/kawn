@@ -88,7 +88,8 @@ function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cs
 var EURL='https://script.google.com/macros/s/AKfycbyX2Nu7fZINPi3YrVYYgZy1h7zOOqd8holMfapeB-h9pi2ojtJNi5-Eeyp9LC0RbeHw/exec';
 function send(d){var q=new URLSearchParams();
  var rr=(role()||{});q.set('kind','دخول');q.set('role',RL[rr.r]||'غير ذلك');q.set('gov',d.gov||rr.g||'');
- q.set('page',['تحدي '+d.phase,d.page,d.score+'/'+d.total,d.ans,d.sid,'n='+(d.n||1)].join(' | '));q.set('v','chk1');q.set('r',Date.now().toString(36));
+ var an=String(d.ans).indexOf('-')>-1?String(d.ans).split('-').join(' و '):String(d.ans).split('').map(function(c){return c==='1'?'ص':'خ'}).join(' ');
+ q.set('page',['تحدي '+d.phase,(document.title||d.page).split(':')[0].trim(),d.score+' من '+d.total,an,'رمز '+d.sid,(d.n||1)+' طالب'].join(' | '));q.set('v','chk1');q.set('r',Date.now().toString(36));
  var u=EURL+'?'+q.toString(),dbg=/[?&#]chk-test/.test(location.href);
  try{var im=new Image();window.__kchkImg=(window.__kchkImg||[]).concat(im);im.onload=im.onerror=function(){if(dbg)toast('وصل الطلب إلى الجدول: '+d.phase)};im.src=u}catch(e){if(dbg)toast('تعذّر الإرسال')}}
 
