@@ -1,5 +1,17 @@
 /* كون: بطاقةُ الدّخول — سؤالانِ إجباريّانِ مرّةً واحدةً لكلِّ جهاز: مَن أنت؟ ومن أيِّ محافظة؟ */
 (function(){
+/* إيقاف الصّوت عند الانتقال بين الشّرائح: كلُّ صوتٍ طويلٍ (رواية أو خلفية) بدأ في شريحةٍ يتوقّف فورَ مغادرتها، حتّى لا تتداخل الأصوات */
+try{if(!/(^|\/)(index\.html)?$/.test(location.pathname)&&!window.__kawnAudGuard){window.__kawnAudGuard=1;
+ var KA=[];var BS=window.AudioBufferSourceNode&&AudioBufferSourceNode.prototype;
+ if(BS&&BS.start){var _st=BS.start;BS.start=function(){try{var d=this.buffer?this.buffer.duration:0;if(this.loop||d>0.7){var me=this;KA.push({n:me,t:Date.now()});this.addEventListener('ended',function(){KA=KA.filter(function(x){return x.n!==me})})}}catch(e){}return _st.apply(this,arguments)}}
+ var MP=window.HTMLMediaElement&&HTMLMediaElement.prototype;
+ if(MP&&MP.play){var _pl=MP.play;MP.play=function(){try{var me=this;KA=KA.filter(function(x){return x.n!==me});KA.push({n:me,t:Date.now(),m:1})}catch(e){}return _pl.apply(this,arguments)}}
+ var cutAll=function(){var now=Date.now();KA=KA.filter(function(x){if(now-x.t<60)return true;try{if(x.m){x.n.pause()}else{x.n.stop()}}catch(e){}return false})};
+ var hook=function(){var S=[].slice.call(document.querySelectorAll('.slide'));if(S.length<2)return;var last=S.filter(function(x){return x.classList.contains('active')})[0];
+  var mo=new MutationObserver(function(){var a=S.filter(function(x){return x.classList.contains('active')})[0];if(a&&a!==last){last=a;cutAll()}});
+  S.forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:['class']})})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
+}}catch(e){}
 /* تحدّي القبلِ والبعدِ في الدّروس */
 try{if(!/(^|\/)(index\.html)?$/.test(location.pathname)){var kc=document.createElement('script');kc.src='kawn-check.js?v=8';kc.defer=true;(document.head||document.documentElement).appendChild(kc)}}catch(e){}
 var ENTRY_ON=true; /* بطاقةُ الدّخول: تُحدِّدُ فئةَ الزّائر (يظهرُ تحدّي القبلِ والبعدِ لطالبِ المدرسةِ فقط) */

@@ -924,7 +924,7 @@ function drag2(el,targets,drop){let g=null,st=null;const hit=(p,t)=>{const r=box
    ()=>{say('m','<span class="w2">لَوْنٌ!</span>');one(pl('لَوْنٌ'),'k2',450);later(()=>echo($('k2')),700)},
    ()=>{nar('انظروا! في «لونٌ» <b class="cN">نونٌ محفورةٌ في الصّخر</b>: نونٌ حقيقيّةٌ نسمعُها ونكتبُها… وبعدَها صدى التّنوين.');one(hl('لَوْنٌ'),'k2',450);later(()=>{rockGlow($('k2'));const b=box($('k2'));lbl('نونٌ محفورة','cN',b.cx-40,b.y+b.h+14);lbl('صدًى','cT',b.x-110,b.y+20)},500)},
    ()=>{say('h','لِنَعْبُرْ ستارةَ الشّلّال… ستارةَ <span class="al">«ال»</span>!');cu.classList.add('on');wa.innerHTML=`<div class="wcard" id="m1" style="left:1000px;top:270px;font-size:90px">${hl('كِتابٌ')}</div><div class="wcard" id="m2" style="left:1040px;top:480px;font-size:90px">${hl('لَوْنٌ')}</div>`},
-   ()=>{nar('<span class="al">الْ</span>كِتابُ… سكتَ الصّدى! أمّا <span class="al">ال</span>لَّوْنُ… فبقيَتِ النّونُ المحفورة.');
+   ()=>{nar('<span class="al">الْ‍</span>‍كِتابُ… سكتَ الصّدى! أمّا <span class="al">ال‍</span>‍لَّوْنُ… فبقيَتِ النّونُ المحفورة.');
      const pass=(id,h,d)=>later(()=>{const e=$(id);e.style.transition='left 2.4s linear';e.style.left='250px';SFX.splash();later(()=>{e.innerHTML=h},1150);later(()=>{popin(e);if(id==='m2')rockGlow(e)},2500)},d);
      pass('m1',hl('الْكِتابُ'),200);pass('m2',hl('اللَّوْنُ'),2900)},
    ()=>{nar('إذا وضعنا <span class="al">«ال»</span>: <b class="cT">يسكتُ التّنوين</b>، و<b class="cN">تبقى النّونُ الحقيقيّة</b>.');wa.innerHTML=`<div class="wcard" style="left:250px;top:270px;font-size:90px">${hl('الْكِتابُ')}</div><div class="wcard" style="left:250px;top:480px;font-size:90px">${hl('اللَّوْنُ')}</div><div class="wcard" style="left:1000px;top:270px;font-size:90px">${hl('كِتابٌ')}</div><div class="wcard" style="left:1040px;top:480px;font-size:90px">${hl('لَوْنٌ')}</div>`}];
@@ -1090,6 +1090,6 @@ onEnterC['s14']=()=>setTimeout(()=>{if(!onSlide('.s14'))return;SFX.cheer();confe
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

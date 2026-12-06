@@ -502,7 +502,7 @@ html,body{touch-action:none;overscroll-behavior:none}
   <svg class="mtn" viewBox="0 0 1600 300" preserveAspectRatio="none"><path d="M0 300V180L200 80L360 160L560 30L760 170L900 110L1100 200L1300 60L1480 150L1600 120V300z" fill="#1A1440"/><path d="M0 300V240L300 170L600 230L900 160L1200 240L1600 190V300z" fill="#120E30"/></svg>
   <div class="dome"><div class="inner"><h1>مرصدُ جبلِ شمس</h1><p>اللّامُ الشّمسيّةُ والقمريّة</p></div><div class="half hl"></div><div class="half hr"></div><div class="base"></div></div>
   <div class="cord" id="cord"><div class="rope"></div><div class="hd">⬇</div></div>
-  <div class="legend1"><div>🌙 <span class="w">ا<span class="lmA">لْ</span>قَمَر</span> 🗣️</div><div>☀️ <span class="w">ا<span class="lmS">ل</span><span class="sx">شَّ</span>مْس</span> 🔥</div></div>
+  <div class="legend1"><div>🌙 <span class="w">ا<span class="lmA">لْ‍</span>‍قَمَر</span> 🗣️</div><div>☀️ <span class="w">ا<span class="lmS">ل‍</span><span class="sx">‍شَّ</span>مْس</span> 🔥</div></div>
   <div class="pill">⬇️ اسحبوا الحبلَ إلى الأسفلِ لتنفتحَ قبّةُ المرصد</div>
   <template class="notes"><h3>قبّة المرصد</h3><dl>
     <dt>قولي</dt><dd>«نحن الليلة في مرصد على قمة جبل شمس، أعلى جبل في عُمان. من يفتح القبة؟»</dd>
@@ -562,8 +562,8 @@ html,body{touch-action:none;overscroll-behavior:none}
   <div class="stars"></div>
   <div class="board" id="bdR">
     <h2>🔭 سرُّ المرصد</h2>
-    <div class="ln">🌙 حرفٌ قمريٌّ بعدَ «ال» ← نسمعُ اللّام، وعليها سكون: <span class="w">ا<span class="lmA">لْ</span>قَمَر</span></div>
-    <div class="ln">☀️ حرفٌ شمسيٌّ بعدَ «ال» ← تذوبُ اللّامُ فلا نسمعُها، والحرفُ بعدَها مشدّد: <span class="w">ا<span class="lmS">ل</span><span class="sx">شَّ</span>مْس</span></div>
+    <div class="ln">🌙 حرفٌ قمريٌّ بعدَ «ال» ← نسمعُ اللّام، وعليها سكون: <span class="w">ا<span class="lmA">لْ‍</span>‍قَمَر</span></div>
+    <div class="ln">☀️ حرفٌ شمسيٌّ بعدَ «ال» ← تذوبُ اللّامُ فلا نسمعُها، والحرفُ بعدَها مشدّد: <span class="w">ا<span class="lmS">ل‍</span><span class="sx">‍شَّ</span>مْس</span></div>
     <div class="ln">💡 الحروفُ القمريّة: <span class="w" style="color:#9CC4FF">أبي يغفو وفي جيبِه كعكٌ وخوخٌ وقمحٌ</span></div>
   </div>
   <div class="pill">👆 المسوا اللّوحَ ليُكشفَ السّرُّ سطرًا سطرًا</div>
@@ -627,8 +627,8 @@ html,body{touch-action:none;overscroll-behavior:none}
 <section class="slide s10 dk">
   <div class="stars"></div>
   <div class="rec9">
-    <div><span class="ic">🌙</span><div><span class="w">ا<span class="lmA">لْ</span>قَمَر</span><p>🗣️ نسمعُ اللّام: عليها سكون</p></div></div>
-    <div><span class="ic">☀️</span><div><span class="w">ا<span class="lmS">ل</span><span class="sx">شَّ</span>مْس</span><p>🔥 تذوبُ اللّام: الحرفُ بعدَها مشدّد</p></div></div>
+    <div><span class="ic">🌙</span><div><span class="w">ا<span class="lmA">لْ‍</span>‍قَمَر</span><p>🗣️ نسمعُ اللّام: عليها سكون</p></div></div>
+    <div><span class="ic">☀️</span><div><span class="w">ا<span class="lmS">ل‍</span><span class="sx">‍شَّ</span>مْس</span><p>🔥 تذوبُ اللّام: الحرفُ بعدَها مشدّد</p></div></div>
   </div>
   <div class="namebox"><span class="md">🔭</span><h3>نجمُ المرصد</h3><input id="nm10" placeholder="اكتبِ الاسم" aria-label="اسم النجم"></div>
   <template class="notes"><h3>نجم المرصد</h3><dl>
@@ -924,14 +924,14 @@ const noLam=o=>o.t==='s'?'ا'+firstL(o.w)+o.w.slice(2+firstL(o.w).length):'ا'+s
   const W=$('wd2');const word=h=>{W.style.display='';$('pr2').style.display='none';W.innerHTML=h};
   const STEPS=[
    ()=>{day(false);$('lb2').innerHTML='';word('القَمَر');nar('في مرصدِ جبلِ شمس نراقبُ السّماءَ ليلًا ونهارًا… انظروا: القمر! 🌙')},
-   ()=>{day(false);word('ا<span class="lmA glow">لْ</span>قَمَر');SFX.ding();$('lb2').innerHTML='<span>🗣️ نسمعُ اللّام: اَلْ — قَمَر</span>';bub('l','اسمعوا: اَلْقَمَر… نسمعُ اللّامَ واضحةً في ضوءِ القمر!')},
+   ()=>{day(false);word('ا<span class="lmA glow">لْ‍</span>‍قَمَر');SFX.ding();$('lb2').innerHTML='<span>🗣️ نسمعُ اللّام: اَلْ — قَمَر</span>';bub('l','اسمعوا: اَلْقَمَر… نسمعُ اللّامَ واضحةً في ضوءِ القمر!')},
    ()=>{day(true);$('lb2').innerHTML='';word('الشَّمْس');SFX.magic();nar('وفي الصّباح… أشرقتِ الشّمس ☀️')},
-   ()=>{day(true);$('lb2').innerHTML='';word('<span class="wrap2">ا<span class="melt" id="ml2">ل</span>شَمْس</span>');bub('r','اسمعوا: اَشَّمْس… أينَ اللّام؟ لا نسمعُها! 🤔');
+   ()=>{day(true);$('lb2').innerHTML='';word('<span class="wrap2">ا<span class="melt" id="ml2">ل‍</span>‍شَمْس</span>');bub('r','اسمعوا: اَشَّمْس… أينَ اللّام؟ لا نسمعُها! 🤔');
      later(()=>{const m=$('ml2');if(m){m.classList.add('go');SFX.whoosh()}},1600);
      later(()=>{word(hl({w:'الشَّمْس',t:'s'}));popin(W)},3200)},
    ()=>{day(true);word(hl({w:'الشَّمْس',t:'s'}));$('lb2').innerHTML='<span>☀️ ذابتِ اللّامُ في الشّين 🔥</span><span style="color:#E07A10">شْ + شَ = شَّ</span>';nar('تحتَ حرارةِ الشّمسِ ذابتِ اللّامُ في الحرفِ بعدَها… فصارَ الحرفُ حرفين، ووضعنا الشّدّة!')},
    ()=>{day(false);W.innerHTML='';W.style.display='none';$('lb2').innerHTML='';$('pr2').style.display='flex';
-     $('pr2').innerHTML=`<div>ا<span class="lmA">لْ</span>جَبَل<small style="color:#9CC4FF">🌙 «ج» حرفٌ قمريّ</small></div><div>${hl({w:'النّور',t:'s'})}<small style="color:#FFB25E">☀️ «ن» حرفٌ شمسيّ</small></div>`;nar('الحرفُ بعدَ «ال» هو الّذي يقرّر: قمريٌّ فنسمعُ اللّام… شمسيٌّ فتذوبُ اللّام')}];
+     $('pr2').innerHTML=`<div>ا<span class="lmA">لْ‍</span>‍جَبَل<small style="color:#9CC4FF">🌙 «ج» حرفٌ قمريّ</small></div><div>${hl({w:'النّور',t:'s'})}<small style="color:#FFB25E">☀️ «ن» حرفٌ شمسيّ</small></div>`;nar('الحرفُ بعدَ «ال» هو الّذي يقرّر: قمريٌّ فنسمعُ اللّام… شمسيٌّ فتذوبُ اللّام')}];
   const next=()=>{if(k<STEPS.length-1){k++;tm.forEach(clearTimeout);tm=[];STEPS[k]();if(onSlide('.s2'))playAud('s2_'+k);return true}return false};
   s.addEventListener('click',e=>{if(e.target.closest('button,a'))return;next()});s._next=next;
   $('rp2').onclick=()=>{k=-1;next()};onEnterC['s2']=()=>{k=-1;tm.forEach(clearTimeout);tm=[];setTimeout(next,50)};
@@ -1069,6 +1069,6 @@ onEnterC['s10']=()=>setTimeout(()=>{SFX.cheer();confetti(['#FF8A1F','#7FB2FF','#
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

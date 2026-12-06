@@ -489,7 +489,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
         <div class="row"><span class="lab">الصّدفة:</span><button class="shb T" data-p="تُ">تُ</button><button class="shb N" data-p="نا">نا</button><button class="shb U" data-p="نَ">نَ</button><button class="btn lt" id="off3" style="font-size:24px">✋ انزعوا الصّدفة</button></div>
         <div class="row"><span class="lab">التّجارب:</span><div class="dots" id="dots3"><i></i><i></i><i></i></div></div>
         <div class="discover" id="dc3"><div class="q">جرّبوا ثلاثَ مرّات، ثمّ أجيبوا: ماذا يحدثُ لآخرِ الفعلِ كلّما التصقَتْ به صدفة؟</div>
-          <div class="a">كلّما التصقَ بالفعلِ الماضي ضميرٌ من هذه الضّمائرِ (<span class="pT">تُ</span>، <span class="pN">نا</span>، <span class="pU">نَ</span>)… نامَ آخرُه، أي <span class="sk">سَكَن</span>: لَعِبَ ← لَعِبْ<span class="pT">تُ</span></div></div>
+          <div class="a">كلّما التصقَ بالفعلِ الماضي ضميرٌ من هذه الضّمائرِ (<span class="pT">تُ</span>، <span class="pN">نا</span>، <span class="pU">نَ</span>)… نامَ آخرُه، أي <span class="sk">سَكَن</span>: لَعِبَ ← لَعِبْ‍<span class="pT">‍تُ</span></div></div>
       </div>
     </div></div>
     <div class="band">
@@ -519,7 +519,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
       <div class="spinR">
         <div class="big3" id="bg4"><span class="w" id="vv4">ذَهَبَ</span><small id="sm4">أديروا الزّجاجة</small></div>
         <div class="row" style="display:flex;gap:12px;justify-content:center"><button class="btn tq" id="spin4">🍾 أديروا الزّجاجة</button><button class="btn lt" id="rev4" disabled>👀 اكشفوا</button></div>
-        <div class="tri" id="tri4"><div><b>أنا</b><span class="w">ذَهَبْ<span class="pT">تُ</span></span></div><div><b>أنتَ</b><span class="w">ذَهَبْ<span class="pT">تَ</span></span></div><div><b>أنتِ</b><span class="w">ذَهَبْ<span class="pT">تِ</span></span></div></div>
+        <div class="tri" id="tri4"><div><b>أنا</b><span class="w">ذَهَبْ‍<span class="pT">‍تُ</span></span></div><div><b>أنتَ</b><span class="w">ذَهَبْ‍<span class="pT">‍تَ</span></span></div><div><b>أنتِ</b><span class="w">ذَهَبْ‍<span class="pT">‍تِ</span></span></div></div>
       </div>
     </div></div>
     <div class="band">
@@ -564,8 +564,8 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
     <div class="head"><h2>التّوأمتانِ المتشاكستان</h2><p>تاءُ الفاعلِ أم تاءُ التّأنيث؟</p></div>
     <div class="content"><div class="tw" id="tw6">
       <div class="twL">
-        <div class="twin" style="border-color:var(--ta)"><span class="ic" style="background:var(--ta)">🐚</span><span class="big">كَتَبْ<span class="pT">تُ</span></span><p><span class="pT">تاءُ الفاعل</span>: متحرّكة، وقبلَها <span class="sk">ساكن</span>. (أنا، أنتَ، أنتِ)</p></div>
-        <div class="twin" style="border-color:var(--fem)"><span class="ic" style="background:var(--fem)">🌸</span><span class="big">كَتَبَ<span class="pF">تْ</span></span><p><span class="pF">تاءُ التّأنيث</span>: ساكنة، وقبلَها مفتوح. (هي)</p></div>
+        <div class="twin" style="border-color:var(--ta)"><span class="ic" style="background:var(--ta)">🐚</span><span class="big">كَتَبْ‍<span class="pT">‍تُ</span></span><p><span class="pT">تاءُ الفاعل</span>: متحرّكة، وقبلَها <span class="sk">ساكن</span>. (أنا، أنتَ، أنتِ)</p></div>
+        <div class="twin" style="border-color:var(--fem)"><span class="ic" style="background:var(--fem)">🌸</span><span class="big">كَتَبَ‍<span class="pF">‍تْ</span></span><p><span class="pF">تاءُ التّأنيث</span>: ساكنة، وقبلَها مفتوح. (هي)</p></div>
         <button class="btn tq" id="rev6" style="align-self:center">🔎 ما الفرق؟ اكشفوا السّرّ</button>
       </div>
       <div class="twR">
@@ -741,7 +741,7 @@ $('bNotes').onclick=()=>$('notes').classList.toggle('open');
 $('closeNotes').onclick=()=>$('notes').classList.remove('open');
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 const PC={'تُ':'pT','تَ':'pT','تِ':'pT','نا':'pN','نَ':'pU'},SC={'تُ':'T','تَ':'T','تِ':'T','نا':'N','نَ':'U'};
-const joined=(pre,last,p)=>`${pre}<span class="sk">${last}ْ</span><span class="${PC[p]}">${p}</span>`;
+const joined=(pre,last,p)=>`${pre}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pre)?'\u200d':'')}<span class="sk">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pre)?'\u200d':'')}${last}ْ\u200d</span><span class="${PC[p]}">\u200d${p}</span>`;
 function wear(sh,p){sh.classList.remove('on','T','N','U');void sh.offsetWidth;sh.textContent=p;sh.classList.add(SC[p]);requestAnimationFrame(()=>sh.classList.add('on'));SFX.shell()}
 
 /* ١ */
@@ -751,9 +751,9 @@ function wear(sh,p){sh.classList.remove('on','T','N','U');void sh.offsetWidth;sh
   setTimeout(()=>SFX.magic(),3100);setTimeout(()=>{unlocked=true;go(0)},3300)};})();
 
 /* ٢ */
-(()=>{const M=[{t:'<span class="v">لَعِبْ<span class="e">تُ</span></span> على الرّملِ، و<span class="v">رَسَمْ<span class="e">تُ</span></span> سلحفاةً.',k:0,c:'pT',w:'لَعِبْ<span class="pT c">تُ</span>'},
-  {t:'<span class="v">سَبَحْ<span class="e">نا</span></span> في البحرِ، و<span class="v">جَمَعْ<span class="e">نا</span></span> الأصدافَ.',k:1,c:'pN',w:'سَبَحْ<span class="pN c">نا</span>'},
-  {t:'<span class="v">نَظَّفْ<span class="e">نَ</span></span> الشّاطئَ، و<span class="v">حَمَلْ<span class="e">نَ</span></span> الأكياسَ.',k:2,c:'pU',w:'نَظَّفْ<span class="pU c">نَ</span>'}];
+(()=>{const M=[{t:'<span class="v">لَعِبْ‍<span class="e">‍تُ</span></span> على الرّملِ، و<span class="v">رَسَمْ‍<span class="e">‍تُ</span></span> سلحفاةً.',k:0,c:'pT',w:'لَعِبْ‍<span class="pT c">‍تُ</span>'},
+  {t:'<span class="v">سَبَحْ‍<span class="e">‍نا</span></span> في البحرِ، و<span class="v">جَمَعْ‍<span class="e">‍نا</span></span> الأصدافَ.',k:1,c:'pN',w:'سَبَحْ‍<span class="pN c">‍نا</span>'},
+  {t:'<span class="v">نَظَّفْ‍<span class="e">‍نَ</span></span> الشّاطئَ، و<span class="v">حَمَلْ‍<span class="e">‍نَ</span></span> الأكياسَ.',k:2,c:'pU',w:'نَظَّفْ‍<span class="pU c">‍نَ</span>'}];
  const bots=[...document.querySelectorAll('#bots2 button')],sus=[...document.querySelectorAll('#sus2 button')],scr=$('scr2'),b=$('b2');
  let ci=-1,solved=[0,0,0],n=0;
  function show(i){ci=i;bots.forEach(x=>x.classList.toggle('cur',x===bots[i]));
@@ -776,7 +776,7 @@ let R3=null;
  const vs=$('vs3');V.forEach((x,i)=>{const bt=document.createElement('button');bt.className='btn lt vb';bt.innerHTML=`<span class="w">${x[0]}${x[1]}َ</span>`;bt.onclick=()=>{v=i;[...vs.children].forEach(c=>c.classList.toggle('sel',c===bt));render();SFX.pop()};vs.appendChild(bt)});
  vs.children[0].classList.add('sel');
  function render(){const [pre,last]=V[v];
-  vb.innerHTML=`<span>${pre}</span><span class="lt${p?' zz':''}">${last}${p?'ْ':'َ'}</span>${p?`<span class="${PC[p]}">${p}</span>`:''}<span class="zzz" id="z3">💤</span>`;
+  vb.innerHTML=`<span>${pre}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pre)?'\u200d':'')}</span><span class="lt${p?' zz':''}">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pre)?'\u200d':'')}${last}${p?'ْ':'َ'}${p?'\u200d':''}</span>${p?`<span class="${PC[p]}">\u200d${p}</span>`:''}<span class="zzz" id="z3">💤</span>`;
   R3()}
  R3=()=>{const lt=vb.querySelector('.lt'),z=$('z3');if(!lt||!z)return;z.style.left=(lt.offsetLeft+lt.offsetWidth-14)+'px';z.style.top=(lt.offsetTop+4)+'px';z.classList.toggle('on',!!p)};
  document.querySelectorAll('.s3 .shb').forEach(bt=>bt.onclick=()=>{p=bt.dataset.p;wear(sh,p);setTimeout(()=>{render();SX2.snore()},450);
@@ -791,7 +791,7 @@ let R3=null;
 (()=>{const V=[['ذَهَ','ب'],['جَلَ','س'],['شَرِ','ب']],P=['تُ','تَ','تِ'],ANG=[0,130,230];
  const SAY=['أشارتْ إلى المرآة: تحدّثوا عن أنفسِكم!','أشارتْ إلى الولد: كلِّموه!','أشارتْ إلى البنت: كلِّموها!'];
  let v=0,done=new Set(),rot=0,k=-1,busy=false;const sp=$('sp4'),tg=[...document.querySelectorAll('#ar4 .tg')],tri=[...document.querySelectorAll('#tri4>div')],b=$('b4');
- function setVerb(){const [pre,last]=V[v];$('vv4').innerHTML=`${pre}${last}َ`;tri.forEach((d,i)=>{d.classList.remove('on');d.querySelector('.w').innerHTML=`${pre}${last}ْ<span class="pT">${P[i]}</span>`})}
+ function setVerb(){const [pre,last]=V[v];$('vv4').innerHTML=`${pre}${last}َ`;tri.forEach((d,i)=>{d.classList.remove('on');d.querySelector('.w').innerHTML=`${pre}${last}ْ\u200d<span class="pT">\u200d${P[i]}</span>`})}
  $('spin4').onclick=()=>{if(busy)return;if(done.size===3){v=(v+1)%V.length;done.clear();setVerb();}
   const left=[0,1,2].filter(i=>!done.has(i));k=left[Math.random()*left.length|0];busy=true;tg.forEach(t=>t.classList.remove('hl'));
   const need=((ANG[k]-rot%360)+360)%360;rot+=1080+need;sp.style.transform=`rotate(${rot}deg)`;SX2.tick(28);$('sm4').textContent='…';$('rev4').disabled=true;
@@ -826,7 +826,7 @@ let R3=null;
 (()=>{const Q=[['نَجَ','حْ','تُ',' في الاختبارِ.','T'],['نَجَ','حَ','تْ',' فاطمةُ.','F'],['سَبَ','حْ','تِ',' يا مريمُ.','T'],['سَبَ','حَ','تْ',' رَيّا في البحرِ.','F'],['كَتَ','بْ','تَ',' الدّرسَ يا خالدُ.','T'],['جَلَ','سَ','تْ',' أمّي على الرّملِ.','F']];
  let i=0,lock=false;const ql=$('ql6'),lz=$('lz6'),lt=$('lt6'),nr=$('nr6'),b=$('b6');
  function set(){if(i>=Q.length){ql.textContent='كشفْتُم التّوأمتينِ كلَّهما! 🎉';lz.classList.remove('on');lt.textContent='';SFX.cheer();b.textContent='لن تخدعَكم التّوأمتانِ بعدَ اليوم!';return}
-  const [a,l,t,z]=Q[i];ql.innerHTML=`${a}${l}<span style="text-decoration:underline wavy #E4579A;text-underline-offset:12px">${t}</span>${z}`;lz.classList.remove('on');lt.textContent='';nr.textContent=''}
+  const [a,l,t,z]=Q[i];ql.innerHTML=`${a}${l}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(a+l)?'\u200d':'')}<span style="text-decoration:underline wavy #E4579A;text-underline-offset:12px">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(a+l)?'\u200d':'')}${t}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(t)?'\u200d':'')}</span>${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(t)?'\u200d':'')}${z}`;lz.classList.remove('on');lt.textContent='';nr.textContent=''}
  $('ln6').onclick=()=>{if(i>=Q.length)return;const [,l,t]=Q[i];lz.innerHTML=`<span class="sk">${l}</span>${t}`;lz.classList.add('on');SFX.pop();
   lt.innerHTML=l.endsWith('ْ')?'قبلَ التّاءِ <span class="sk">ساكن</span>… والتّاءُ متحرّكة.':'قبلَ التّاءِ <span style="color:var(--fem)">مفتوح</span>… والتّاءُ ساكنة.'};
  $('rev6').onclick=()=>{$('tw6').classList.add('rev');SFX.magic();b.textContent='الصّدفةُ متحرّكةٌ وقبلَها ساكن… والزّهرةُ ساكنةٌ وقبلَها مفتوح!'};
@@ -837,12 +837,12 @@ let R3=null;
  set();})();
 
 /* ٧ */
-(()=>{const C=[{f:['g:#E4579A'],h:'أنتِ وحدَكِ!',p:'قِفي، وتحدّثي عن شيءٍ فعلتِه أمسِ.',m:'لَعِبْ<span class="pT">تُ</span> مع أختي.'},
-  {f:['b','g:#1FA3B8','b','g:#F2994A'],h:'الصّفُّ كلُّه!',p:'قِفوا، وقولوا معًا شيئًا فعلتُموه اليوم.',m:'دَخَلْ<span class="pN">نا</span> الصّفَّ مبكِّرينَ.'},
-  {f:['g:#9B6BE3','g:#F2994A','g:#2FB67C'],h:'البناتُ يقِفْنَ!',p:'يتحدّثُ الأولادُ عنهنّ بجملة.',m:'البناتُ وَقَفْ<span class="pU">نَ</span> بهدوء.'},
-  {f:['b'],h:'أشيروا إلى ولد!',p:'كلِّموه بفعلٍ ماضٍ.',m:'رَسَمْ<span class="pT">تَ</span> رسمًا جميلًا يا سالمُ.'},
-  {f:['g:#E4579A'],h:'أشيروا إلى بنت!',p:'كلِّموها بفعلٍ ماضٍ.',m:'كَتَبْ<span class="pT">تِ</span> جملةً رائعةً يا مريمُ.'},
-  {f:['b'],h:'أنتَ وحدَكَ!',p:'قِفْ، وتحدّثْ عن شيءٍ فعلتَه أمسِ.',m:'شَرِبْ<span class="pT">تُ</span> الحليبَ صباحًا.'}];
+(()=>{const C=[{f:['g:#E4579A'],h:'أنتِ وحدَكِ!',p:'قِفي، وتحدّثي عن شيءٍ فعلتِه أمسِ.',m:'لَعِبْ‍<span class="pT">‍تُ</span> مع أختي.'},
+  {f:['b','g:#1FA3B8','b','g:#F2994A'],h:'الصّفُّ كلُّه!',p:'قِفوا، وقولوا معًا شيئًا فعلتُموه اليوم.',m:'دَخَلْ‍<span class="pN">‍نا</span> الصّفَّ مبكِّرينَ.'},
+  {f:['g:#9B6BE3','g:#F2994A','g:#2FB67C'],h:'البناتُ يقِفْنَ!',p:'يتحدّثُ الأولادُ عنهنّ بجملة.',m:'البناتُ وَقَفْ‍<span class="pU">‍نَ</span> بهدوء.'},
+  {f:['b'],h:'أشيروا إلى ولد!',p:'كلِّموه بفعلٍ ماضٍ.',m:'رَسَمْ‍<span class="pT">‍تَ</span> رسمًا جميلًا يا سالمُ.'},
+  {f:['g:#E4579A'],h:'أشيروا إلى بنت!',p:'كلِّموها بفعلٍ ماضٍ.',m:'كَتَبْ‍<span class="pT">‍تِ</span> جملةً رائعةً يا مريمُ.'},
+  {f:['b'],h:'أنتَ وحدَكَ!',p:'قِفْ، وتحدّثْ عن شيءٍ فعلتَه أمسِ.',m:'شَرِبْ‍<span class="pT">‍تُ</span> الحليبَ صباحًا.'}];
  let i=0,tm=null;const fc=$('fc7'),tr=$('tr7'),tn=$('tn7'),md=$('md7'),fm=$('fm7'),b=$('b7');
  const fig=s=>s==='b'?'<svg class="kid"><use href="#boy"/></svg>':`<svg class="kid" style="color:${s.slice(2)}"><use href="#girl"/></svg>`;
  function timer(){clearInterval(tm);let t=10;tn.textContent=AR(t);tr.style.transition='none';tr.style.strokeDashoffset=0;void tr.getBoundingClientRect();tr.style.transition='stroke-dashoffset 1s linear';
@@ -895,6 +895,6 @@ function confetti(){const cols=['#F26B5B','#2FB67C','#9B6BE3','#FFC83D','#1FA3B8
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

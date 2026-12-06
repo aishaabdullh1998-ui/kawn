@@ -506,7 +506,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
       <div class="thrR">
         <div class="row"><span class="lab">الصّغار:</span><button class="btn a" data-k="a">ا الاثنان</button><button class="btn wa" data-k="w">و الجماعة</button><button class="btn y" data-k="y">ي الصّغيرة</button></div>
         <div class="row"><span class="lab">الزّمن:</span><button class="btn lt" data-t="p">ماضٍ</button><button class="btn lt" data-t="m">مضارع</button><button class="btn lt" data-t="c">أمر</button></div>
-        <div class="cave2" id="cv4">🚪 ياءُ المخاطبةِ لا تدخلُ الماضي! نقولُ للصّغيرة: زَحَفْ<span style="color:#FF9BC1">تِ</span> (تاءُ الفاعل).</div>
+        <div class="cave2" id="cv4">🚪 ياءُ المخاطبةِ لا تدخلُ الماضي! نقولُ للصّغيرة: زَحَفْ‍<span style="color:#FF9BC1">‍تِ</span> (تاءُ الفاعل).</div>
         <div class="chk" id="ck4"><span data-c="g">متى يقفُ الحارسُ «ا» بعدَ الواو؟</span><span data-c="n">متى تدخلُ النّونُ المسرح؟</span></div>
         <div class="disc2" id="dc4"><div class="q">جرّبوا الأزمنةَ الثّلاثةَ مع الجماعة، ثمّ أجيبوا عن السّؤالين.</div>
           <div class="a"><b style="color:var(--alif2)">الحارس:</b> بعدَ واوِ الجماعةِ في الماضي والأمرِ نكتبُ ألفًا لا تُنطَق: زَحَفوا، اِزْحَفوا.<br><b class="cnn">النّون:</b> في المضارعِ تدخلُ النّون: يَزْحَفانِ، يَزْحَفونَ، تَزْحَفينَ… فيخرجُ الحارس.</div></div>
@@ -749,7 +749,7 @@ const COL={y:'cy',a:'ca',w:'cw'};
 
 /* ٢ النداء */
 (()=>{const cb=document.getElementById('cb2'),b=document.getElementById('b2');const done=new Set();
-  const D={y:['gY','يا صغيرتي: اِزْحَفِ<span class="cy">ي</span> إلى البحر!','ي: نخاطبُ بها <b>الأنثى الواحدة</b>.'],a:['gA','يا توأميَّ: اِزْحَفَ<span class="ca">ا</span> إلى البحر!','ا: نتحدّثُ بها عن <b>اثنين</b> أو نخاطبُهما.'],w:['gW','يا صغاري جميعًا: اِزْحَفُ<span class="cw">وا</span> إلى البحر!','و: نتحدّثُ بها عن <b>جماعة</b> أو نخاطبُها.']};
+  const D={y:['gY','يا صغيرتي: اِزْحَفِ‍<span class="cy">‍ي</span> إلى البحر!','ي: نخاطبُ بها <b>الأنثى الواحدة</b>.'],a:['gA','يا توأميَّ: اِزْحَفَ‍<span class="ca">‍ا</span> إلى البحر!','ا: نتحدّثُ بها عن <b>اثنين</b> أو نخاطبُهما.'],w:['gW','يا صغاري جميعًا: اِزْحَفُ‍<span class="cw">‍وا</span> إلى البحر!','و: نتحدّثُ بها عن <b>جماعة</b> أو نخاطبُها.']};
   document.querySelectorAll('.s2 .callBtn').forEach(bt=>bt.onclick=()=>{const k=bt.dataset.k;const [g,call,rule]=D[k];SFX.call();cb.innerHTML=`<span class="w">${call}</span>`;
     setTimeout(()=>{document.getElementById(g).classList.add('go');SFX.wave()},500);bt.classList.add('done');done.add(k);b.innerHTML=rule;
     if(done.size===3)setTimeout(()=>{b.textContent='ثلاثةُ أصدافٍ جديدة: ي للبنت، ا للاثنين، و للجماعة!';SFX.yes()},2400)});
@@ -763,7 +763,7 @@ const COL={y:'cy',a:'ca',w:'cw'};
   function set(){const [base,suf,full,k,lbl]=R[ri];wh.innerHTML=`<span class="ic">${ICON[k]}</span><span>${lbl}</span>`;wr.innerHTML=`<span class="base">${base}</span><span class="slotP" id="sl3">؟</span>`;m.textContent='';
     pc.innerHTML='';P.forEach(([t,c])=>{const p=document.createElement('div');p.className='piece '+(c==='w'?'wa':c);p.textContent=t;pc.appendChild(p);
       draggable(p,()=>[document.getElementById('sl3')].filter(Boolean),(el,hit)=>{if(!hit)return false;
-        if(t===suf){el.dataset.placed=1;el.style.visibility='hidden';SFX.snap();SFX.yes();wr.innerHTML=`<span class="full">${full.slice(0,full.length-suf.length)}<span class="${COL[k]}">${full.slice(-suf.length)}</span></span>`;
+        if(t===suf){el.dataset.placed=1;el.style.visibility='hidden';SFX.snap();SFX.yes();wr.innerHTML=`<span class="full">${full.slice(0,full.length-suf.length)}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(full.slice(0,full.length-suf.length))?'\u200d':'')}<span class="${COL[k]}">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(full.slice(0,full.length-suf.length))?'\u200d':'')}${full.slice(-suf.length)}</span></span>`;
           m.style.color='var(--ok)';m.textContent='✔ طق! التصقَ الذّيلُ في مكانِه.';sc.textContent=AR(ri+1)+' / ٦';
           setTimeout(()=>{ri++;if(ri<R.length)set();else{wh.textContent='✔ أكملْتَ الأحجيةَ كلَّها!';pc.innerHTML='';b.textContent='لاحظتُم؟ في المضارعِ جاءَتِ القطعُ ومعها نون!';SFX.cheer()}},1700);return true}
         SFX.no();shake(el);m.style.color='var(--bad)';m.textContent=c!==k?'هذا ذيلُ صغيرٍ آخر! كم عددُ الصّغار؟':(R[ri][1].length>2||t.length>2?'الضّميرُ صحيح… لكن انظرْ إلى الزّمن: هل يحتاجُ نونًا؟':'جرّبْ قطعةً أخرى.');return false})})}
@@ -778,12 +778,12 @@ const COL={y:'cy',a:'ca',w:'cw'};
   if(dmode)return;
   if(n===0)st.textContent='المسوا العشَّ ليخرجَ صغير…';
   else if(n===1)st.innerHTML='الصّغيرُ زَحَفَ إلى البحرِ.';
-  else if(n===2){st.innerHTML='الصّغيرانِ زَحَفَ<span class="ca">ا</span> إلى البحرِ.';mark('a')}
-  else{st.innerHTML='الصّغارُ زَحَفُ<span class="cw">وا</span> إلى البحرِ.';mark('w')}}
+  else if(n===2){st.innerHTML='الصّغيرانِ زَحَفَ‍<span class="ca">‍ا</span> إلى البحرِ.';mark('a')}
+  else{st.innerHTML='الصّغارُ زَحَفُ‍<span class="cw">‍وا</span> إلى البحرِ.';mark('w')}}
  ns.onclick=()=>{if(kids.length>=5)return;dmode=false;const k=document.createElement('div');k.className='kid2';k.innerHTML=HAT;k.style.left='690px';k.style.bottom='40px';bc.appendChild(k);
   const [x,y]=POS[kids.length];requestAnimationFrame(()=>requestAnimationFrame(()=>{k.style.left=x+'px';k.style.bottom=y+'px'}));kids.push(k);SFX.hatch();
   k.onclick=()=>{kids=kids.filter(z=>z!==k);k.style.left='690px';k.style.bottom='40px';k.style.opacity='0';setTimeout(()=>k.remove(),900);kids.forEach((z,i)=>{z.style.left=POS[i][0]+'px';z.style.bottom=POS[i][1]+'px'});SFX.pop();dmode=false;draw()};draw()};
- document.getElementById('dg2').onclick=()=>{dmode=true;SFX.call();st.innerHTML='يا صغيرتي، اِزْحَفِ<span class="cy">ي</span> إلى البحرِ!';mark('y');bb.textContent='ناديتُ صغيرتي… فظهرَ في آخرِ الفعلِ حرفٌ جديد!'};
+ document.getElementById('dg2').onclick=()=>{dmode=true;SFX.call();st.innerHTML='يا صغيرتي، اِزْحَفِ‍<span class="cy">‍ي</span> إلى البحرِ!';mark('y');bb.textContent='ناديتُ صغيرتي… فظهرَ في آخرِ الفعلِ حرفٌ جديد!'};
  draw();})();
 
 /* ٥ مسرح الحارس والنّون */
@@ -792,9 +792,9 @@ const COL={y:'cy',a:'ca',w:'cw'};
  const wt=document.getElementById('wt4'),ag=document.getElementById('ag4'),an=document.getElementById('an4'),cv=document.getElementById('cv4'),b=document.getElementById('b4');
  function show(){const d=W[k][t];cv.classList.toggle('on',!d);
   document.querySelectorAll('.thrR [data-k]').forEach(x=>x.classList.toggle('sel',x.dataset.k===k));document.querySelectorAll('.thrR [data-t]').forEach(x=>x.classList.toggle('sel',x.dataset.t===t));
-  if(!d){wt.innerHTML='زَحَفْ<span style="color:#FF9BC1">تِ</span>';ag.style.left='-200px';an.style.left='-200px';b.textContent='كهفُ الماضي مغلقٌ أمامَ الياء… فجاءتْ تاءُ الفاعلِ المكسورة!';return}
+  if(!d){wt.innerHTML='زَحَفْ‍<span style="color:#FF9BC1">‍تِ</span>';ag.style.left='-200px';an.style.left='-200px';b.textContent='كهفُ الماضي مغلقٌ أمامَ الياء… فجاءتْ تاءُ الفاعلِ المكسورة!';return}
   const [base,pr,tail]=d;const guard=tail==='ا',nun=t==='m';
-  wt.innerHTML=`${base}<span class="${CL[k]}">${pr}</span>${tail?`<span class="${guard?'g':'n'}">${tail}</span>`:''}`;
+  wt.innerHTML=`${base}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(base)?'\u200d':'')}<span class="${CL[k]}">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(base)?'\u200d':'')}${pr}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pr)?'\u200d':'')}</span>${tail?`<span class="${guard?'g':'n'}">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pr)?'\u200d':'')}${tail}</span>`:''}`;
   ag.style.left=guard?'640px':'-200px';an.style.left=nun?'600px':'-200px';
   if(guard){SFX.magic();b.textContent='دخلَ الحارسُ «ا» ووقفَ بعدَ الواو… يُكتَبُ ولا يُنطَق!'}
   else if(nun){SFX.call();b.textContent=k==='w'?'دخلَتِ النّونُ في المضارع… فخرجَ الحارس!':'دخلَتِ النّونُ مع المضارع!'}
@@ -811,7 +811,7 @@ const COL={y:'cy',a:'ca',w:'cw'};
  let i=0;const bd=document.getElementById('bd9s'),vb=document.getElementById('vb9'),fg=document.getElementById('fg9'),an=document.getElementById('an9'),rv=document.getElementById('rv9'),b=document.getElementById('b9s');
  document.getElementById('sg9').onclick=()=>{if(i>=V.length)i=0;const [base,suf]=V[i];bd.classList.add('on');vb.innerHTML=base+suf;fg.classList.remove('on');an.textContent='';rv.disabled=false;SFX.call();i++;
   document.getElementById('c9').textContent='الإشارات: '+AR(i)+' / '+AR(V.length);b.textContent='اقرئي الفعلَ يا معلّمتي… ومَن يعنيهم يقِف!';setTimeout(()=>bd.classList.remove('on'),900)};
- rv.onclick=()=>{const [base,suf,k]=V[i-1];vb.innerHTML=`${base}<span class="${COL[k]}">${suf}</span>`;fg.innerHTML=L[k][1];fg.classList.add('on');an.textContent=L[k][0];rv.disabled=true;SFX.yes();b.textContent='هل وقفَ الصّحيحون؟ أحسنتم!'};})();
+ rv.onclick=()=>{const [base,suf,k]=V[i-1];vb.innerHTML=`${base}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(base)?'\u200d':'')}<span class="${COL[k]}">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(base)?'\u200d':'')}${suf}</span>`;fg.innerHTML=L[k][1];fg.classList.add('on');an.textContent=L[k][0];rv.disabled=true;SFX.yes();b.textContent='هل وقفَ الصّحيحون؟ أحسنتم!'};})();
 
 /* ٥ العجلة */
 (()=>{const WHO=[['y','البنت 🎀','#F06A9A'],['a','الاثنان','#F2A93B'],['w','الجماعة','#19A7B8']],WHEN=[['p','ماضٍ','#7B5CD6'],['m','مضارع','#2EAD65'],['c','أمر','#F2802E']];
@@ -858,7 +858,7 @@ const COL={y:'cy',a:'ca',w:'cw'};
   let gi=0,lock=false;const gw=document.getElementById('gw7'),m=document.getElementById('m7'),sc=document.getElementById('sc7'),b=document.getElementById('b7'),box=document.querySelector('.guardG');
   function set(){gw.textContent=G[gi][0];m.textContent=''}
   document.querySelectorAll('.s7 .gbtns .btn').forEach(bt=>bt.onclick=()=>{if(lock||gi>=G.length)return;const [w,k,fix,why]=G[gi];
-    if(bt.dataset.k===k){lock=true;SFX.yes();gw.innerHTML=k==='miss'?`${fix.slice(0,-1)}<span class="gd">${fix.slice(-1)}</span>`:fix;m.style.color='var(--ok)';m.textContent='✔ '+why;sc.textContent=AR(gi+1)+' / ٦';
+    if(bt.dataset.k===k){lock=true;SFX.yes();gw.innerHTML=k==='miss'?`${fix.slice(0,-1)}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(fix.slice(0,-1))?'\u200d':'')}<span class="gd">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(fix.slice(0,-1))?'\u200d':'')}${fix.slice(-1)}</span>`:fix;m.style.color='var(--ok)';m.textContent='✔ '+why;sc.textContent=AR(gi+1)+' / ٦';
       setTimeout(()=>{lock=false;gi++;if(gi<G.length)set();else{gw.textContent='💂 الدّوريّةُ ناجحة!';b.textContent='كلُّ حارسٍ في مكانِه الآن!';SFX.cheer();stars(box.querySelector('.stars'))}},1800)}
     else{SFX.no();shake(gw);m.style.color='var(--bad)';m.textContent='انظرْ: هل الفعلُ ماضٍ أو أمر؟ أم مضارعٌ آخرُه نون؟'}});
   set();})();
@@ -891,6 +891,6 @@ function confetti(){const cols=['#F06A9A','#F2A93B','#19A7B8','#F6C445','#7B5CD6
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

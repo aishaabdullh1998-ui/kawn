@@ -602,7 +602,7 @@ document.getElementById('closeNotes').onclick=()=>document.getElementById('notes
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 function stars(box){for(let i=0;i<14;i++){const s=document.createElement('i');s.textContent='★';s.style.left=Math.random()*95+'%';s.style.top=Math.random()*20+'%';s.style.animationDelay=Math.random()*.4+'s';box.appendChild(s);setTimeout(()=>s.remove(),2000)}}
 /* تلوين اسم الإشارة: البعيد يُبرز «لـ ك» */
-const FARHTML={'ذلك':'ذ<span class="lk">لك</span>','تلك':'ت<span class="lk">لك</span>'};
+const FARHTML={'ذلك':'ذ<span class="lk">لك</span>','تلك':'ت‍<span class="lk">‍لك</span>'};
 const wrapN=w=>`<span class="nr">${w}</span>`,wrapF=w=>`<span class="fr">${FARHTML[w]||w}</span>`;
 
 /* ١ */
@@ -706,6 +706,6 @@ nextB.onclick=()=>go(cur+1);prevB.onclick=()=>go(cur-1);
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

@@ -590,8 +590,8 @@ html,body{touch-action:none;overscroll-behavior:none}
   <div class="tab">
     <h2>سرُّ رُمّانة</h2>
     <div class="ln"><span class="ic"><svg viewBox="0 0 260 170"><use href="#chamS"/></svg></span><span><span class="cM">المربوطة</span>: تاءٌ في الوصل، <span class="cH">هاءٌ</span> عندَ الوقف.</span><span class="ex"><span>شَجَرَ<span class="cM">ة</span></span></span></div>
-    <div class="ln"><span class="ic"><svg viewBox="0 0 260 140"><use href="#dhabS"/></svg></span><span><span class="cT">المفتوحة</span>: تاءٌ في الوصلِ والوقف.</span><span class="ex"><span>بَيْ<span class="cT">ت</span></span></span></div>
-    <div class="ln"><span class="ic"><svg viewBox="0 0 260 140"><use href="#dhabS"/></svg></span><span>تاءُ <b>الفعل</b> مفتوحةٌ دائمًا.</span><span class="ex"><span>ذَهَبَ<span class="cT">تْ</span></span></span></div>
+    <div class="ln"><span class="ic"><svg viewBox="0 0 260 140"><use href="#dhabS"/></svg></span><span><span class="cT">المفتوحة</span>: تاءٌ في الوصلِ والوقف.</span><span class="ex"><span>بَيْ‍<span class="cT">‍ت</span></span></span></div>
+    <div class="ln"><span class="ic"><svg viewBox="0 0 260 140"><use href="#dhabS"/></svg></span><span>تاءُ <b>الفعل</b> مفتوحةٌ دائمًا.</span><span class="ex"><span>ذَهَبَ‍<span class="cT">‍تْ</span></span></span></div>
     <div class="ln"><span class="ic"><svg viewBox="0 0 260 140"><use href="#dhabS"/></svg></span><span>تاءُ <b>الجمع</b> بـ«ات» مفتوحة.</span><span class="ex"><span>شَجَرا<span class="cT">ت</span></span></span></div>
   </div>
   <div class="pill">المسوا اللّوحَ لنقرأَ سرَّ رُمّانة سطرًا سطرًا</div>
@@ -920,8 +920,8 @@ function drag2(el,targets,drop){let g=null,st=null;const hit=(p,t)=>{const r=box
    ()=>{wa.innerHTML='';C.classList.remove('chg');say('m','هذهِ <span class="w2">شَجَرَ<span class="cM">ةٌ</span></span> كبيرةٌ.');card(`<span>هذهِ شَجَرَ<span class="cM">ةٌ</span> كبيرةٌ</span>`,400,480);later(()=>lbl('نسمعُ: تُ','cM',560,640),900)},
    ()=>{wa.innerHTML='';say('h','<span class="w2">قِفْ! شَجَرَ<span class="cH">هْ</span></span>');card(waqf(M[0]),500,480);later(()=>{changeC(C);lbl('صارتْ هاءً!','cH',520,650)},900)},
    ()=>{nar('تلوّنتِ الحرباء! كانت <b>تاءً</b> في وسطِ الكلام، فلمّا وقفنا صارت <b class="cH">هاءً</b>. هذه <b class="cM">التّاءُ المربوطة</b>: هاءٌ فوقَها نقطتان.');wa.innerHTML=`<div class="wcard" style="left:400px;top:470px"><div class="shape"><span class="cH">ه</span><i>+</i><span class="cM" style="font-size:80px">••</span><i>=</i><span class="cM">ة</span></div></div>`},
-   ()=>{wa.innerHTML='';showD(true);say('m','وهذا <span class="w2">بَيْ<span class="cT">تٌ</span></span> صغيرٌ.');card(`<span>وهذا بَيْ<span class="cT">تٌ</span> صغيرٌ</span>`,880,400)},
-   ()=>{wa.innerHTML='';say('h','<span class="w2">قِفْ! بَيْ<span class="cT">تْ</span></span>');card(col(F[0]),980,400);later(()=>{nod(D);lbl('بقيتْ تاءً!','cT',1000,360)},900)},
+   ()=>{wa.innerHTML='';showD(true);say('m','وهذا <span class="w2">بَيْ‍<span class="cT">‍تٌ</span></span> صغيرٌ.');card(`<span>وهذا بَيْ‍<span class="cT">‍تٌ</span> صغيرٌ</span>`,880,400)},
+   ()=>{wa.innerHTML='';say('h','<span class="w2">قِفْ! بَيْ‍<span class="cT">‍تْ</span></span>');card(col(F[0]),980,400);later(()=>{nod(D);lbl('بقيتْ تاءً!','cT',1000,360)},900)},
    ()=>{nar('الضّبُّ لم يتلوّن! بقيتِ <b class="cT">التّاءُ تاءً</b> في الوصلِ والوقف. هذه <b class="cT">التّاءُ المفتوحة</b>، نكتبُها ممدودة.');wa.innerHTML=`<div class="wcard" style="left:960px;top:380px;font-size:120px"><span class="cT">ت</span></div>`},
    ()=>{nar('<b>السّرّ:</b> قِفوا على الكلمة… إن صارتِ التّاءُ <b class="cH">هاءً</b> فهي <b class="cM">مربوطة</b>، وإن بقيت <b class="cT">تاءً</b> فهي <b class="cT">مفتوحة</b>.');C.classList.add('chg');
      wa.innerHTML=`<div class="lbl" style="left:470px;top:470px;font-size:34px">قِفْ ← <span class="cH">هـ</span> ← <span class="cM big" style="font-size:50px">ة</span></div><div class="lbl" style="left:960px;top:400px;font-size:34px">قِفْ ← <span class="cT">ت</span> ← <span class="cT big" style="font-size:50px">ت</span></div>`},
@@ -1069,6 +1069,6 @@ onEnterC['s13']=()=>setTimeout(()=>{if(!onSlide('.s13'))return;SFX.cheer();confe
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

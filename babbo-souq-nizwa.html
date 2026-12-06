@@ -657,8 +657,8 @@ html,body{touch-action:none;overscroll-behavior:none}
   <div class="board" id="bd8">
     <h2>🦜 سرُّ ببّو</h2>
     <div class="ln">✨ الصّفةُ تَصِفُ الاسمَ قبلَها، والموصوفُ يأتي أوّلًا: <span class="w">خنجرٌ جميلٌ</span></div>
-    <div class="ln">🟣 «الـ» ← «الـ»: <span class="w"><span class="hA">ال</span>فانوسُ <span class="hA">ال</span>كبيرُ</span></div>
-    <div class="ln">🩷 «ة» ← «ة»: <span class="w">قهو<span class="hT">ة</span>ٌ ساخن<span class="hT">ة</span>ٌ</span></div>
+    <div class="ln">🟣 «الـ» ← «الـ»: <span class="w"><span class="hA">ال‍</span>‍فانوسُ <span class="hA">ال‍</span>‍كبيرُ</span></div>
+    <div class="ln">🩷 «ة» ← «ة»: <span class="w">قهو<span class="hT">ة</span>ٌ ساخن‍<span class="hT">‍ة</span>ٌ</span></div>
     <div class="ln">🟠 الحركةُ ← الحركة: <span class="w">في السّوقِ القديمِ</span></div>
   </div>
   <div class="ch" style="left:1240px;top:420px;width:200px;height:60px"><svg viewBox="0 0 200 60"><use href="#perch"/></svg></div>
@@ -1029,7 +1029,7 @@ const IT=k=>`<svg viewBox="0 0 200 200"><use href="#${k}"/></svg>`;
 /* كلمةٌ: {al,st,t,e}  e: علامةُ الآخر */
 const W=(al,st,t,e)=>({al,st,t,e});
 const wr=(w,hl=true)=>'<span>'+wr0(w,hl)+'</span>';
-const wr0=(w,hl=true)=>(w.al?(hl?'<span class="hA">ال</span>':'ال'):'')+w.st+(w.t?(hl?'<span class="hT">ة</span>':'ة'):'')+(hl?`<span class="hE">${w.e}</span>`:w.e);
+const wr0=(w,hl=true)=>(w.al?(hl?'<span class="hA">ال\u200d</span>\u200d':'ال'):'')+w.st+(w.t?(hl?(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(w.st)?'\u200d':'')+'<span class="hT">'+(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(w.st)?'\u200d':'')+'ة</span>':'ة'):'')+(hl?`<span class="hE">${w.e}</span>`:w.e);
 const plain=w=>(w.al?'ال':'')+w.st+(w.t?'ة':'')+w.e;
 const birdTo=(b,el,dy=-110)=>{const r=box(el);b.style.left=(r.cx-b.offsetWidth/2)+'px';b.style.top=(r.y+dy-b.offsetHeight/2+40)+'px';b.classList.remove('flap');void b.offsetWidth;b.classList.add('flap');SFX.squawk()};
 
@@ -1236,6 +1236,6 @@ onEnterC['s16']=()=>setTimeout(()=>{SFX.cheer();confetti();SFX.squawk()},400);
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

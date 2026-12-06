@@ -732,7 +732,7 @@ const colEnd=(f,n,c)=>f.slice(0,f.length-n)+`<span class="${c}">${f.slice(-n)}</
 /* ٤ */
 (()=>{const V=[['كْتُبُ','كْتُبْ','كَتَبَ','✏️'],['لْعَبُ','لْعَبْ','لَعِبَ','⚽'],['رْسُمُ','رْسُمْ','رَسَمَ','🎨'],['قْرَأُ','قْرَأْ','قَرَأَ','📖']],L=[['أَ','أنا',1],['نَ','نحنُ',3],['يَ','هو',1],['تَ','أنتَ',1]];
   let vi=0,li=2;const sc=document.getElementById('sc4'),vs=document.getElementById('vs4'),ch=document.getElementById('ch4'),lt=document.getElementById('lt4'),res=document.getElementById('res4'),m=document.getElementById('m4'),b=document.getElementById('b4');
-  function show(snd){const [pf,pron,n]=L[li];const v=V[vi];scene(sc,'pres',{act:v[3],cap:pron+' '+pf+v[0],n});vs.innerHTML=`<span class="ep">${pf}</span><span class="cm">${v[0]}</span>`;if(snd)SFX.play()}
+  function show(snd){const [pf,pron,n]=L[li];const v=V[vi];scene(sc,'pres',{act:v[3],cap:pron+' '+pf+v[0],n});vs.innerHTML=`<span class="ep">${pf}${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pf)?'\u200d':'')}</span><span class="cm">${(/[بتثجحخسشصضطظعغفقكلمنهيئـ][\u064B-\u0652]*$/.test(pf)?'\u200d':'')}${v[0]}</span>`;if(snd)SFX.play()}
   V.forEach((v,i)=>{const bt=document.createElement('button');bt.className='btn lt'+(i===0?' sel':'');bt.textContent='ي'+v[0];bt.onclick=()=>{vi=i;ch.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===bt));res.innerHTML='';show(true)};ch.appendChild(bt)});
   L.forEach((l,i)=>{const bt=document.createElement('button');bt.className=i===2?'sel':'';bt.innerHTML=`${l[0].charAt(0)}<small>${l[1]}</small>`;bt.onclick=()=>{li=i;lt.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===bt));show(true);b.textContent=`«${l[0].charAt(0)}» لـ«${l[1]}»: صارَ الفعلُ مضارعًا.`};lt.appendChild(bt)});
   function add(t,ok){const c=document.createElement('span');c.className='rchip '+(ok?'ok':'no');c.textContent=t+(ok?' ✔':' ✘');res.appendChild(c);while(res.children.length>5)res.removeChild(res.firstChild);ok?SFX.yes():(SFX.no(),shake(c))}
@@ -829,6 +829,6 @@ function confetti(){const cols=['#7B5CD6','#2EAD65','#F2802E','#F6C445','#fff'];
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

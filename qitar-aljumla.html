@@ -368,7 +368,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 /* ===== القطار جزءٌ من المكان ===== */
 .card{background:transparent!important}
 .groundRail{display:none}
-.qline{display:table;margin:0 auto;background:rgba(255,253,248,.88);border-radius:16px;padding:2px 22px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.qline{display:block;width:fit-content;max-width:100%;margin:0 auto;background:rgba(255,253,248,.88);border-radius:16px;padding:2px 22px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
 .msg:not(:empty){display:table;margin:0 auto;background:rgba(255,253,248,.9);border-radius:16px;padding:2px 22px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
 .tray{background:rgba(255,253,248,.35);border-radius:20px;padding:6px}
 .rrow{background:rgba(239,237,245,.88)}
@@ -1136,6 +1136,6 @@ setScene('muttrah');requestAnimationFrame(placeRail);setTimeout(placeRail,3000);
 Q1('#horn .hic').innerHTML=ICON('القطار');
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>

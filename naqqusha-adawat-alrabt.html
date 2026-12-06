@@ -349,7 +349,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
         <div class="clock" id="c4"></div>
       </div>
       <div class="side">
-        <div class="rule" style="border-color:var(--fa)"><h4><span class="w cF" style="font-size:52px">فَ</span>الفاء</h4>تربطُ حدثينِ: <b>الثّاني بعدَ الأوّلِ مباشرةً</b>، بلا انتظار.<br><span class="ex">دخلَ المعلّمُ <span class="cF">ف</span>وقفَ الطّلابُ.</span><br><span class="ex">سقطَ الكوبُ <span class="cF">ف</span>انكسرَ.</span></div>
+        <div class="rule" style="border-color:var(--fa)"><h4><span class="w cF" style="font-size:52px">فَ</span>الفاء</h4>تربطُ حدثينِ: <b>الثّاني بعدَ الأوّلِ مباشرةً</b>، بلا انتظار.<br><span class="ex">دخلَ المعلّمُ <span class="cF">ف‍</span>‍وقفَ الطّلابُ.</span><br><span class="ex">سقطَ الكوبُ <span class="cF">ف‍</span>‍انكسرَ.</span></div>
         <div class="rule" style="border-color:var(--gold);font-size:24px">🪡 غرزةٌ قصيرة: الحدثانِ متلاصقان.</div>
       </div>
     </div></div>
@@ -446,7 +446,7 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
     <div class="head"><h2>خيطٌ ملتصقٌ وخيطٌ مستقلّ</h2><p>كيفَ نكتبُها؟</p></div>
     <div class="content"><div class="spell">
       <div class="spR">
-        <div class="rule" style="border-color:var(--waw)"><h4>الواو والفاء: حرفانِ ملتصقان</h4>نكتبُهما ملتصقتينِ بالكلمةِ بعدَهما، بلا مسافة:<br><span class="ex"><span class="cW">و</span>دفترًا</span> <span class="ex"><span class="cF">ف</span>خرجَ</span></div>
+        <div class="rule" style="border-color:var(--waw)"><h4>الواو والفاء: حرفانِ ملتصقان</h4>نكتبُهما ملتصقتينِ بالكلمةِ بعدَهما، بلا مسافة:<br><span class="ex"><span class="cW">و</span>دفترًا</span> <span class="ex"><span class="cF">ف‍</span>‍خرجَ</span></div>
         <div class="rule" style="border-color:var(--thm)"><h4>ثُمَّ: كلمةٌ مستقلّة</h4>نكتبُها وحدَها، وبعدَها مسافة:<br><span class="ex"><span class="cT">ثُمَّ</span> عادَ</span></div>
       </div>
       <div class="spL" id="spL"><div class="sc" id="sc8">٠ / ٥</div>
@@ -569,7 +569,7 @@ document.getElementById('go1').onclick=()=>{if(unlocked)return;SFX.zip(8);docume
 
 /* ٢ */
 (()=>{const P=['استيقظْتُ.','توضّأْتُ.','صلّيْتُ.','أفطرْتُ.','ذهبْتُ إلى المدرسةِ.'];
-  const S=['استيقظْتُ',' <span class="cF cn jn">فَ</span>توضّأْتُ',' <span class="cW cn jn">وَ</span>صلّيْتُ،',' <span class="cT cn jn">ثُمَّ</span> أفطرْتُ',' <span class="cW cn jn">وَ</span>ذهبْتُ إلى المدرسةِ.'];
+  const S=['استيقظْتُ',' <span class="cF cn jn">فَ‍</span>‍توضّأْتُ',' <span class="cW cn jn">وَ</span>صلّيْتُ،',' <span class="cT cn jn">ثُمَّ</span> أفطرْتُ',' <span class="cW cn jn">وَ</span>ذهبْتُ إلى المدرسةِ.'];
   const box=document.getElementById('pieces'),b=document.getElementById('b2'),eq=document.getElementById('eq2');
   function cut(){box.classList.remove('sewn');box.innerHTML=P.map(p=>`<span class="pc">${p}</span>`).join('');eq.textContent=''}
   cut();
@@ -654,6 +654,6 @@ function confetti(){const cols=['#16A3A0','#F0643C','#5B4BD6','#E5B53A','#3B3355
 go(0);
 </script>
 <script src="kawn-data.js" defer></script>
-<script src="kawn-entry.js?v=11" defer></script>
+<script src="kawn-entry.js?v=12" defer></script>
 </body>
 </html>
