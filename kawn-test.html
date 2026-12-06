@@ -9,17 +9,17 @@ var out=document.getElementById('out');
 function line(t,c){var d=document.createElement('div');d.className='r '+(c||'');d.innerHTML=t;out.appendChild(d)}
 document.getElementById('go').onclick=function(){
  out.innerHTML='';this.disabled=true;
- var s=document.createElement('script');s.src='kawn-check.js?v=5&t='+Date.now();
+ var s=document.createElement('script');s.src='kawn-check.js?v=6&t='+Date.now();
  s.onload=function(){};
- fetch('kawn-check.js?v=5&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-  var m=t.match(/var URL='([^']*)'/);var u=m?m[1]:'';
+ fetch('kawn-check.js?v=6&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+  var m=t.match(/var EURL='([^']*)'/);var u=m?m[1]:'';
   line('١) الرابط في المنصة:<br><small>'+(u||'غير موجود')+'</small>',u?'ok':'no');
   line('٢) نسخة الكود: '+(/chk-test/.test(t)&&/new Image/.test(t)?'الجديدة ✔':'قديمة ✘'),/new Image/.test(t)?'ok':'no');
   if(!u)return;
   var id='فحص-'+Math.random().toString(36).slice(2,6),t0=Date.now();
-  var q='kind='+encodeURIComponent('تحدي')+'&mode='+encodeURIComponent('فحص')+'&world='+encodeURIComponent('صفحة الفحص '+id)+'&phase='+encodeURIComponent('قبلي')+'&n=1&score=1&total=1&ans=1&sid='+id+'&page=kawn-test';
+  var q='kind='+encodeURIComponent('دخول')+'&role='+encodeURIComponent('تحدي فحص')+'&gov='+encodeURIComponent('فحص')+'&page='+encodeURIComponent('صفحة الفحص '+id)+'&v=chk1';
   var im=new Image();var done=false;
-  im.onload=im.onerror=function(e){done=true;line('٣) أُرسل الطلب ورجع الرد بعد '+((Date.now()-t0)/1000).toFixed(1)+' ثانية.<br>ابحثي في الجدول عن سطر اسمه: <b>صفحة الفحص '+id+'</b>','ok')};
+  im.onload=im.onerror=function(e){done=true;line('٣) أُرسل الطلب ورجع الرد بعد '+((Date.now()-t0)/1000).toFixed(1)+' ثانية.<br>ابحثي في ورقة «بطاقة الدخول» عن سطر في عمود الصفحة: <b>صفحة الفحص '+id+'</b>','ok')};
   im.src=u+'?'+q+'&r='+Date.now();
   setTimeout(function(){if(!done)line('٣) لم يرجع أي رد خلال ١٥ ثانية: الطلب محجوب في هذا الجهاز أو الشبكة.','no')},15000);
  }).catch(function(e){line('تعذّر قراءة ملف المنصة: '+e,'no')});

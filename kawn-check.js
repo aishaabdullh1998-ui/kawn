@@ -83,8 +83,13 @@ function mode(){var m=location.href.match(/[?&#]chk-test=?(\w*)/);if(m)return m[
 
 function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:2147483000;background:#26324A;color:#fff;font:700 16px "Baloo Bhaijaan 2",Tahoma,sans-serif;padding:8px 18px;border-radius:20px;direction:rtl';document.documentElement.appendChild(d);setTimeout(function(){d.remove()},4000)}
 /* الإرسال بطلب صورة: يعمل في كل المتصفّحات ويتبع تحويل جوجل دون قيود */
-function send(d){if(!URL)return;var q=new URLSearchParams();Object.keys(d).forEach(function(k){q.set(k,d[k])});q.set('r',Date.now().toString(36));
- var u=URL+'?'+q.toString(),dbg=/[?&#]chk-test/.test(location.href);
+/* الإرسال إلى جدول بطاقة الدخول نفسه (يعمل من كل الأجهزة منذ أسابيع)، في ورقة «بطاقة الدخول»:
+   الفئة = تحدي قبلي/بعدي · المحافظة · الصفحة = العالم | الدرجة/من | الإجابات | رمز الربط | فئة الجهاز | عدد الطلاب · الإصدار = chk1 */
+var EURL='https://script.google.com/macros/s/AKfycbyX2Nu7fZINPi3YrVYYgZy1h7zOOqd8holMfapeB-h9pi2ojtJNi5-Eeyp9LC0RbeHw/exec';
+function send(d){var q=new URLSearchParams();
+ q.set('kind','دخول');q.set('role','تحدي '+d.phase);q.set('gov',d.gov||'');
+ q.set('page',[d.page,d.score+'/'+d.total,d.ans,d.sid,d.mode,'n='+(d.n||1)].join(' | '));q.set('v','chk1');q.set('r',Date.now().toString(36));
+ var u=EURL+'?'+q.toString(),dbg=/[?&#]chk-test/.test(location.href);
  try{var im=new Image();window.__kchkImg=(window.__kchkImg||[]).concat(im);im.onload=im.onerror=function(){if(dbg)toast('وصل الطلب إلى الجدول: '+d.phase)};im.src=u}catch(e){if(dbg)toast('تعذّر الإرسال')}}
 
 var css=document.createElement('style');css.textContent=
