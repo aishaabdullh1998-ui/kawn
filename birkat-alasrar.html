@@ -773,7 +773,7 @@ const FX=(()=>{let amb=null;const C=()=>SFX.C();let echo=null;
  function getEcho(){const c=C();if(echo)return echo;const d=c.createDelay(1),fb=c.createGain(),wet=c.createGain();d.delayTime.value=.32;fb.gain.value=.45;wet.gain.value=.6;d.connect(fb).connect(d);d.connect(wet).connect(c.destination);return echo=d}
  let birdT=null;
  return{
-  stream(on){const c=C();if(!c)return;clearInterval(birdT);if(!on||!SOUND){if(amb){const a=amb;try{a.g.gain.setTargetAtTime(0,c.currentTime,.4)}catch(e){}setTimeout(()=>{try{a.s.stop();a.s2.stop()}catch(e){}},1500);amb=null}return}
+  stream(on){const c=C();if(!c)return;clearInterval(birdT);if(!on||!SOUND){if(amb){const a=amb;try{a.g.gain.setTargetAtTime(0,c.currentTime,.08)}catch(e){}setTimeout(()=>{try{a.s.stop();a.s2.stop()}catch(e){}},400);amb=null}return}
    if(!amb){const s=c.createBufferSource();s.buffer=noise(5,true);s.loop=true;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;
     const s2=c.createBufferSource();s2.buffer=noise(3);s2.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2200;bp.Q.value=1.4;const g2=c.createGain();g2.gain.value=.018;
     const g=c.createGain();g.gain.value=0;s.connect(lp).connect(g);s2.connect(bp).connect(g2).connect(g);g.connect(c.destination);s.start();s2.start();g.gain.setTargetAtTime(.5,c.currentTime,1.2);amb={s,s2,g}}
