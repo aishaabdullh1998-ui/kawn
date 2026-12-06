@@ -9,9 +9,9 @@ var out=document.getElementById('out');
 function line(t,c){var d=document.createElement('div');d.className='r '+(c||'');d.innerHTML=t;out.appendChild(d)}
 document.getElementById('go').onclick=function(){
  out.innerHTML='';this.disabled=true;
- var s=document.createElement('script');s.src='kawn-check.js?v=4&t='+Date.now();
+ var s=document.createElement('script');s.src='kawn-check.js?v=5&t='+Date.now();
  s.onload=function(){};
- fetch('kawn-check.js?v=4&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+ fetch('kawn-check.js?v=5&t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
   var m=t.match(/var URL='([^']*)'/);var u=m?m[1]:'';
   line('١) الرابط في المنصة:<br><small>'+(u||'غير موجود')+'</small>',u?'ok':'no');
   line('٢) نسخة الكود: '+(/chk-test/.test(t)&&/new Image/.test(t)?'الجديدة ✔':'قديمة ✘'),/new Image/.test(t)?'ok':'no');
