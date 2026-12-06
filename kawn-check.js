@@ -72,16 +72,20 @@ var ls;try{ls=window.localStorage}catch(e){return}
 function role(){var v='';try{v=ls.getItem('kawn-entry')||''}catch(e){}if(!v){var m=document.cookie.match(/(?:^|; )kawn_entry=([^;]*)/);v=m?decodeURIComponent(m[1]):''}
  try{return JSON.parse(v)}catch(e){return null}}
 var KEY='kawn-chk:'+page;
-function st(){try{return JSON.parse(ls.getItem(KEY))||{}}catch(e){return {}}}
-function put(o){try{ls.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var TM={};/* وضع التجربة (#chk-test): لا يُحفظ شيء، فيظهر التحدّي في كل مرّة */
+function st(){if(/[?&#]chk-test/.test(location.href))return TM;try{return JSON.parse(ls.getItem(KEY))||{}}catch(e){return {}}}
+function put(o){if(/[?&#]chk-test/.test(location.href)){TM=o;return}try{ls.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function sid(){var s='';try{s=ls.getItem('kawn-sid')}catch(e){}if(!s){s=Math.random().toString(36).slice(2,10);try{ls.setItem('kawn-sid',s)}catch(e){}}return s}
 var test=/[?&#]chk-test/.test(location.href);
 /* يظهر التحدّي الفردي للجميع (قد يدخل الطالب من جهاز أبيه أو معلّمه)، وتُسجَّل فئة الجهاز في الجدول */
 var RL={st:'طالب مدرسة',te:'معلم',pa:'ولي أمر',un:'طالب جامعي',ot:'غير ذلك'};
 function mode(){var m=location.href.match(/[?&#]chk-test=?(\w*)/);if(m)return m[1]==='te'?'te':'st';var r=role();if(CLASS_ON&&r&&r.r==='te')return 'te';return 'st'}
 
-function send(d){if(!URL)return;var q=new URLSearchParams();Object.keys(d).forEach(function(k){q.set(k,d[k])});
- try{fetch(URL+'?'+q.toString(),{method:'GET',mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true}).catch(function(){})}catch(e){}}
+function toast(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:2147483000;background:#26324A;color:#fff;font:700 16px "Baloo Bhaijaan 2",Tahoma,sans-serif;padding:8px 18px;border-radius:20px;direction:rtl';document.documentElement.appendChild(d);setTimeout(function(){d.remove()},4000)}
+/* الإرسال بطلب صورة: يعمل في كل المتصفّحات ويتبع تحويل جوجل دون قيود */
+function send(d){if(!URL)return;var q=new URLSearchParams();Object.keys(d).forEach(function(k){q.set(k,d[k])});q.set('r',Date.now().toString(36));
+ var u=URL+'?'+q.toString(),dbg=/[?&#]chk-test/.test(location.href);
+ try{var im=new Image();window.__kchkImg=(window.__kchkImg||[]).concat(im);im.onload=im.onerror=function(){if(dbg)toast('وصل الطلب إلى الجدول: '+d.phase)};im.src=u}catch(e){if(dbg)toast('تعذّر الإرسال')}}
 
 var css=document.createElement('style');css.textContent=
 '#kchk{position:fixed;inset:0;z-index:2147482000;background:rgba(20,40,52,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;font-family:"Baloo Bhaijaan 2","Noto Naskh Arabic",Tahoma,sans-serif;direction:rtl;animation:kchkIn .35s}'+
