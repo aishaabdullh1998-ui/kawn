@@ -1,6 +1,8 @@
 /* كون: بطاقةُ الدّخول — سؤالانِ إجباريّانِ مرّةً واحدةً لكلِّ جهاز: مَن أنت؟ ومن أيِّ محافظة؟ */
 (function(){
-var ENTRY_ON=false; /* أُوقفت بطاقةُ الدّخول مؤقّتًا — اجعلها true لإعادتها */
+/* تحدّي القبلِ والبعدِ في الدّروس */
+try{if(!/(^|\/)(index\.html)?$/.test(location.pathname)){var kc=document.createElement('script');kc.src='kawn-check.js?v=1';kc.defer=true;(document.head||document.documentElement).appendChild(kc)}}catch(e){}
+var ENTRY_ON=true; /* بطاقةُ الدّخول: تُحدِّدُ فئةَ الزّائر (يظهرُ تحدّي القبلِ والبعدِ لطالبِ المدرسةِ فقط) */
 if(!ENTRY_ON)return;
 if(window.top!==window.self)return;
 if(/[?&#]noentry/.test(location.href))return;
