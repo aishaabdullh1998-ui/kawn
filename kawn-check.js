@@ -208,7 +208,7 @@ function watch(){var S=[].slice.call(document.querySelectorAll('.slide'));if(S.l
    else if(k===S.length-1&&c.post==null&&c.pre&&c.pre!=='skip')runClass('post',function(r,n){recClass('post',r,n)});return}
   var o=st();
   if(k>=1&&k<=2&&o.pre==null&&o.post==null)run('pre',function(s,a){rec('pre',s,a)});
-  else if(k===S.length-1&&o.post==null)run('post',function(s,a){rec('post',s,a)})});
+  else if(o.post==null&&o.pre!=null&&o.pre!=='skip'&&(k>=S.length-2||(k>=1&&o.preT&&Date.now()-o.preT>20*60*1000)))run('post',function(s,a){rec('post',s,a)})});
  S.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']})})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();
