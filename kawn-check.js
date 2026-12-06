@@ -4,7 +4,7 @@
 (function(){
 if(window.top!==window.self)return;
 if(/[?&#]noentry/.test(location.href)&&!/[?&#]chk-test/.test(location.href))return;
-var URL='https://script.google.com/macros/s/AKfycbwRbNh-mwV_jj16eDU1whiEE6Qp25oMGFw4mS1YQV5mfNe2u48N17RWiONF5je3VzOpYw/exec';/* رابط جدول نتائج التحدّي (Apps Script) — يُضاف بعد إنشائه */
+var URL='https://script.google.com/macros/s/AKfycbwa7RfMV1jEMsApHXaYB3HdxL1upmIbGX8xRlVQ2hm_xmmgmFEVmWwS3UN9WLr0wmfHyA/exec';/* رابط جدول نتائج التحدّي (Apps Script) — يُضاف بعد إنشائه */
 var CLASS_ON=false;/* تحدّي الصف للمعلم: جاهز ومُعطَّل حاليًّا */
 var page=(location.pathname.split('/').pop()||'').replace(/\.html?$/,'');
 
