@@ -12,6 +12,27 @@ try{if(!/(^|\/)(index\.html)?$/.test(location.pathname)&&!window.__kawnAudGuard)
   S.forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:['class']})})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
 }}catch(e){}
+/* صوت الراوي اختياري: مطفأ في البداية، ويشغّله الزائر بزرّ «صوت الراوي». المؤثرات الصوتية وتسجيل صوت الطالب لا تتأثر */
+try{if(!/(^|\/)(index\.html)?$/.test(location.pathname)&&!/bayt-alsawt/.test(location.pathname)&&!window.__kawnNarr){window.__kawnNarr=1;
+ var NK='kawn-narr',NON=false;try{NON=localStorage.getItem(NK)==='1'}catch(e){}
+ var NB=new WeakSet(),isMp3=function(ab){try{var u=new Uint8Array(ab,0,3);return (u[0]===0x49&&u[1]===0x44&&u[2]===0x33)||(u[0]===0xFF&&(u[1]&0xE0)===0xE0)}catch(e){return false}};
+ var AC=window.AudioContext||window.webkitAudioContext,BP=(window.BaseAudioContext||AC||{}).prototype;
+ if(BP&&BP.decodeAudioData){var _dec=BP.decodeAudioData;BP.decodeAudioData=function(ab,ok,er){var m=isMp3(ab),mk=function(b){if(m&&b)NB.add(b);return b};var p=_dec.call(this,ab,ok?function(b){mk(b);ok(b)}:ok,er);return (p&&p.then)?p.then(mk):p}}
+ var fakeEnd=function(n){setTimeout(function(){try{n.dispatchEvent(new Event('ended'))}catch(e){}},60)};
+ var BS2=window.AudioBufferSourceNode&&AudioBufferSourceNode.prototype;
+ if(BS2&&BS2.start){var _s2=BS2.start;BS2.start=function(){if(!NON&&!this.loop&&this.buffer&&NB.has(this.buffer)){fakeEnd(this);return}return _s2.apply(this,arguments)}}
+ var MP2=window.HTMLMediaElement&&HTMLMediaElement.prototype;
+ if(MP2&&MP2.play){var _p2=MP2.play;MP2.play=function(){try{if(!NON&&!this.loop&&/^data:audio\/(mpeg|mp3)/.test(this.currentSrc||this.src||'')){fakeEnd(this);return Promise.resolve()}}catch(e){}return _p2.apply(this,arguments)}}
+ var nbtn=function(){if(document.getElementById('knarr'))return;if(!/data:audio/.test(document.documentElement.innerHTML.slice(0,4e7)))return;var st=document.createElement('style');st.textContent='#knarr:not(.knarr-in){position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));z-index:9990;display:flex;align-items:center;gap:6px;border:2px solid #26324A;border-radius:22px;background:#FFFDF8;color:#26324A;font:700 14px/1 Tajawal,"Noto Naskh Arabic",Tahoma,sans-serif;padding:6px 12px 6px 10px;cursor:pointer;direction:rtl;box-shadow:0 2px 6px rgba(0,0,0,.15)}#knarr svg{width:20px;height:20px}#knarr.on:not(.knarr-in){background:#26324A;color:#fff}#knarr .x{display:inline}#knarr.on .x{display:none}#knarr .w{display:none}#knarr.on .w{display:inline}#knarr.knarr-in{display:inline-flex;align-items:center;gap:5px}#knarr.knarr-in svg{width:1.15em;height:1.15em}#knarr.knarr-in.kn-on{background:#26324A!important;color:#fff!important}#knarrT{position:fixed;top:calc(52px + env(safe-area-inset-top,0px));left:10px;z-index:9990;background:#26324A;color:#fff;font:600 13px/1.5 Tajawal,Tahoma,sans-serif;padding:6px 12px;border-radius:12px;direction:rtl;opacity:0;transition:opacity .3s;pointer-events:none}#knarrT.s{opacity:1}';document.head.appendChild(st);
+  var b=document.createElement('button');b.id='knarr';b.type='button';b.setAttribute('aria-pressed',NON?'true':'false');if(NON)b.className='on kn-on';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>صوت الراوي</span>';
+  var t=document.createElement('div');t.id='knarrT';t.setAttribute('role','status');var tt;
+  b.addEventListener('click',function(e){e.stopPropagation();NON=!NON;try{localStorage.setItem(NK,NON?'1':'0')}catch(_){}b.classList.toggle('on',NON);b.classList.toggle('kn-on',NON);b.setAttribute('aria-pressed',NON?'true':'false');t.textContent=NON?'صوت الراوي يعمل من المشهد التالي':'أُطفئ صوت الراوي';t.classList.add('s');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('s')},2200)});
+  var mute=[].slice.call(document.querySelectorAll('button,a')).filter(function(x){return x.id!=='knarr'&&/^\s*\S*\s*الصوت\s*$/.test(x.textContent||'')})[0];
+  if(mute&&mute.parentNode){b.className=mute.className+(NON?' on':'');b.classList.add('knarr-in');mute.parentNode.insertBefore(b,mute.nextSibling)}else document.body.appendChild(b);
+  document.body.appendChild(t)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nbtn);else nbtn();
+}}catch(e){}
 /* تحدّي القبلِ والبعدِ في الدّروس */
 var CHK_ON=false; /* التحدّي القبلي والبعدي */
 try{if(CHK_ON&&!/(^|\/)(index\.html)?$/.test(location.pathname)){var kc=document.createElement('script');kc.src='kawn-check.js?v=10';kc.defer=true;(document.head||document.documentElement).appendChild(kc)}}catch(e){}
