@@ -13,7 +13,7 @@ try{if(!/(^|\/)(index\.html)?$/.test(location.pathname)&&!window.__kawnAudGuard)
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
 }}catch(e){}
 /* تحدّي القبلِ والبعدِ في الدّروس */
-var CHK_ON=true; /* التحدّي القبلي والبعدي */
+var CHK_ON=false; /* التحدّي القبلي والبعدي */
 try{if(CHK_ON&&!/(^|\/)(index\.html)?$/.test(location.pathname)){var kc=document.createElement('script');kc.src='kawn-check.js?v=10';kc.defer=true;(document.head||document.documentElement).appendChild(kc)}}catch(e){}
 var ENTRY_ON=true; /* بطاقةُ الدّخول: تُحدِّدُ فئةَ الزّائر (يظهرُ تحدّي القبلِ والبعدِ لطالبِ المدرسةِ فقط) */
 if(!ENTRY_ON)return;
